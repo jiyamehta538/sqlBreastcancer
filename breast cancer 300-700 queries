@@ -1,0 +1,3405 @@
+-- 201: Display all records from patient
+SELECT * FROM `patient - sheet1`;
+
+-- 202:display all records from treatment 
+SELECT * FROM `treatment - sheet1`;
+
+-- 203:Display Patient_ID and Age_at_Diagnosis
+SELECT Patient_ID, Age_at_Diagnosis
+FROM `patient - sheet1`;
+-- 204:Show Patient_ID and Molecular_Subtype
+SELECT Patient_ID, Molecular_Subtype
+FROM `patient - sheet1`;
+-- 205:Show tumor grade of all patients
+SELECT Patient_ID, age_at_diagnosis
+FROM `patient - sheet1`;
+-- 206:Patients older than 50
+SELECT *
+FROM `patient - sheet1`
+WHERE Age_at_Diagnosis > 50;
+-- 207:Patients younger than 40
+SELECT *
+FROM `patient - sheet1`
+WHERE Age_at_Diagnosis < 40;
+
+-- 208:Patients with Tumor Grade 3
+SELECT *
+FROM `patient - sheet1`
+WHERE Tumor_Grade = 3;
+
+-- 209:Patients with BRCA mutation
+SELECT *
+FROM `patient - sheet1`
+WHERE BRCA_Mutation = 'Yes';
+
+-- 210:Patients without BRCA mutation
+SELECT *
+FROM `patient - sheet1`
+WHERE BRCA_Mutation = 'No';
+
+-- 211:Sort patients by age
+SELECT *
+FROM `patient - sheet1`
+ORDER BY Age_at_Diagnosis;
+
+-- 212:Sort patients by age descending
+SELECT *
+FROM `patient - sheet1`
+ORDER BY Age_at_Diagnosis DESC;
+
+-- 213:Sort patients by tumor size
+SELECT *
+FROM `patient - sheet1`
+ORDER BY Initial_Tumor_Size_mm;
+
+-- 214:Sort patients by tumor size descending
+SELECT *
+FROM `patient - sheet1`
+ORDER BY Initial_Tumor_Size_mm DESC;
+
+-- 215:Sort treatment records by shrinkage percentage
+SELECT *
+FROM `treatment - sheet1`
+ORDER BY Tumor_Shrinkage_Pct DESC;
+
+-- 216:Show treatment regimen
+SELECT Regimen
+FROM `treatment - sheet1`;
+
+-- 217:Show response status
+SELECT Response_Status
+FROM `treatment - sheet1`;
+
+-- 218:Show side effect severity
+SELECT Side_Effect_Severity
+FROM `treatment - sheet1`;
+
+-- 219:Show CA15_3 levels
+SELECT CA15_3_Level
+FROM `treatment - sheet1`;
+
+-- 220:Show treatment rounds
+SELECT Treatment_Round
+FROM `treatment - sheet1`;
+
+-- 221:Treatments with shrinkage above 60
+SELECT *
+FROM `treatment - sheet1`
+WHERE Tumor_Shrinkage_Pct > 60;
+
+-- 222:Treatments with shrinkage below 30
+SELECT *
+FROM `treatment - sheet1`
+WHERE Tumor_Shrinkage_Pct < 30;
+
+-- 223:Treatments with severe side effects
+SELECT *
+FROM `treatment - sheet1`
+WHERE Side_Effect_Severity > 7;
+
+-- 224:Treatments with mild side effects
+SELECT *
+FROM `treatment - sheet1`
+WHERE Side_Effect_Severity < 3;
+
+-- 225:Treatments with CA15_3 level above 50
+SELECT *
+FROM `treatment - sheet1`
+WHERE CA15_3_Level > 50;
+
+-- 226:Patients older than 60 sorted by age
+SELECT *
+FROM `patient - sheet1`
+WHERE Age_at_Diagnosis > 60
+ORDER BY Age_at_Diagnosis;
+
+-- 227:Patients with tumor grade 2 sorted by tumor size
+SELECT *
+FROM `patient - sheet1`
+WHERE Tumor_Grade = 2
+ORDER BY Initial_Tumor_Size_mm DESC;
+
+-- 228:Treatments sorted by side effect severity
+SELECT *
+FROM `treatment - sheet1`
+ORDER BY Side_Effect_Severity DESC;
+
+-- 229:Treatments sorted by CA15_3 level
+SELECT *
+FROM `treatment - sheet1`
+ORDER BY CA15_3_Level;
+
+-- 230:Treatments sorted by treatment round
+SELECT *
+FROM `treatment - sheet1`
+ORDER BY Treatment_Round;
+
+-- 231:Patients with Luminal subtype
+SELECT *
+FROM `patient - sheet1`
+WHERE Molecular_Subtype = 'Luminal A';
+
+-- 232:Patients with HER2 subtype
+SELECT *
+FROM `patient - sheet1`
+WHERE Molecular_Subtype = 'HER2-ENRICHED';
+
+-- 233:Patients with luminal subtype
+SELECT *
+FROM `patient - sheet1`
+WHERE Molecular_Subtype = 'LUMINAL B';
+
+-- 234:Tumor size greater than 40
+SELECT *
+FROM `patient - sheet1`
+WHERE Initial_Tumor_Size_mm > 40;
+
+-- 235:Tumor size less than 20
+-- 236:Treatments with Complete response
+SELECT *
+FROM `treatment - sheet1`
+WHERE Response_Status = 'Complete';
+
+-- 237:Treatments with Partial response
+SELECT *
+FROM `treatment - sheet1`
+WHERE Response_Status = 'Partial';
+
+-- 238:Treatments with refractory
+SELECT *
+FROM `treatment - sheet1`
+WHERE Response_Status = 'Refractory';
+
+-- 239:Sort patients by tumor grade
+SELECT *
+FROM `patient - sheet1`
+ORDER BY Tumor_Grade;
+
+-- 240:Sort patients by molecular subtype
+SELECT *
+FROM `patient - sheet1`
+ORDER BY Molecular_Subtype;
+
+-- 241:Patients older than 55 sorted by tumor size
+SELECT *
+FROM `patient - sheet1`
+WHERE Age_at_Diagnosis > 55
+ORDER BY Initial_Tumor_Size_mm DESC;
+
+-- 242:Treatments with shrinkage above 40 sorted by shrinkage
+SELECT *
+FROM `treatment - sheet1`
+WHERE Tumor_Shrinkage_Pct > 40
+ORDER BY Tumor_Shrinkage_Pct DESC;
+
+-- 243:Treatments with moderate side effects
+SELECT *
+FROM `treatment - sheet1`
+WHERE Side_Effect_Severity BETWEEN 4 AND 6;
+
+-- 244:Patients aged between 30 and 50
+SELECT *
+FROM `patient - sheet1`
+WHERE Age_at_Diagnosis BETWEEN 30 AND 50; 
+
+-- 245:Tumor size between 10 and 40
+SELECT *
+FROM `patient - sheet1`
+WHERE Initial_Tumor_Size_mm BETWEEN 10 AND 40;
+
+-- 246:Display the Patient_ID and Tumor_Grade of all patients sorted by Tumor_Grade in descending order
+SELECT Patient_ID, Tumor_Grade
+FROM `patient - sheet1`
+ORDER BY Tumor_Grade DESC;
+
+-- 247:Show Patient_ID and Age_at_Diagnosis sorted from oldest to youngest
+SELECT Patient_ID, Age_at_Diagnosis
+FROM `patient - sheet1`
+ORDER BY Age_at_Diagnosis DESC;
+
+-- 248:Display Patient_ID and Regimen sorted alphabetically by Regimen
+SELECT Patient_ID, Regimen
+FROM `treatment - sheet1`
+ORDER BY Regimen;
+
+-- 249:Show Patient_ID and Tumor_Shrinkage_Pct sorted by highest shrinkage percentage
+SELECT Patient_ID, Tumor_Shrinkage_Pct
+FROM `treatment - sheet1`
+ORDER BY Tumor_Shrinkage_Pct DESC;
+
+-- 250:Display Patient_ID and Side_Effect_Severity sorted from highest severity to lowest
+SELECT Patient_ID, Side_Effect_Severity
+FROM `treatment - sheet1`
+ORDER BY Side_Effect_Severity DESC;
+
+-- 251:Show all patients with Tumor_Grade 1 sorted by Age_at_Diagnosis
+SELECT *
+FROM `patient - sheet1`
+WHERE Tumor_Grade = 1
+ORDER BY Age_at_Diagnosis;
+
+-- 252:Display all patients with Tumor_Grade 2 sorted by Age_at_Diagnosis
+SELECT *
+FROM `patient - sheet1`
+WHERE Tumor_Grade = 2
+ORDER BY Age_at_Diagnosis;
+
+-- 253:Show patients with Tumor_Grade 3 sorted by Age_at_Diagnosis
+SELECT *
+FROM `patient - sheet1`
+WHERE Tumor_Grade = 3
+ORDER BY Age_at_Diagnosis;
+
+-- 254:Display all treatments from Treatment Round 1
+SELECT *
+FROM `treatment - sheet1`
+WHERE Treatment_Round = 1;
+
+-- 255:Show all treatments from Treatment Round 2
+SELECT *
+FROM `treatment - sheet1`
+WHERE Treatment_Round = 2;
+
+-- 256:Display all treatments where the regimen is AC-T
+SELECT *
+FROM `treatment - sheet1`
+WHERE Regimen = 'AC-T(Adriamycin/Cytoxan/Taxol)';
+
+-- 257:Show all treatments where the regimen is Hormone Therapy.
+SELECT *
+FROM `treatment - sheet1`
+WHERE Regimen = 'Hormone Therapy';
+
+-- 258:Show treatment records where CA15_3_Level is less than 30
+SELECT *
+FROM `treatment - sheet1`
+WHERE CA15_3_Level < 30
+
+-- 259:Display treatment records where CA15_3_Level is greater than 70
+SELECT *
+FROM `treatment - sheet1`
+WHERE CA15_3_Level > 70;
+
+-- 260:Display all patient records sorted by Age_at_Diagnosis in descending order
+SELECT *
+FROM `patient - sheet1`
+ORDER BY Age_at_Diagnosis DESC;
+
+-- 261:Show all patients sorted by Initial_Tumor_Size_mm in descending order
+SELECT *
+FROM `patient - sheet1`
+ORDER BY Initial_Tumor_Size_mm DESC;
+
+-- 262:Display treatments sorted by Tumor_Shrinkage_Pct from highest to lowest
+SELECT *
+FROM `treatment - sheet1`
+ORDER BY Tumor_Shrinkage_Pct DESC;
+
+-- 263:Show treatments sorted by Side_Effect_Severity from highest to lowest
+SELECT *
+FROM `treatment - sheet1`
+ORDER BY Side_Effect_Severity DESC;
+
+-- 264:Display only Patient_ID values sorted in ascending order
+SELECT Patient_ID
+FROM `patient - sheet1`
+ORDER BY Patient_ID;
+
+-- 265:Show patients older than 45 sorted by Age_at_Diagnosis
+SELECT *
+FROM `patient - sheet1`
+WHERE Age_at_Diagnosis > 45
+ORDER BY Age_at_Diagnosis;
+
+-- 266:Display patients whose tumor size is greater than 25 mm
+SELECT *
+FROM `patient - sheet1`
+WHERE Initial_Tumor_Size_mm > 25;
+
+-- 267:Show patients whose tumor size is less than 15 mm
+SELECT *
+FROM `patient - sheet1`
+WHERE Initial_Tumor_Size_mm < 15;
+
+-- 268:Display treatments where Tumor_Shrinkage_Pct is between 20 and 60
+SELECT *
+FROM `treatment - sheet1`
+WHERE Tumor_Shrinkage_Pct BETWEEN 20 AND 60;
+
+-- 269:Show treatment records sorted by Treatment_Round in descending order
+SELECT *
+FROM `treatment - sheet1`
+ORDER BY Treatment_Round DESC;
+
+-- 270:Display treatments where Side_Effect_Severity is 5
+SELECT *
+FROM `treatment - sheet1`
+WHERE Side_Effect_Severity = 5;
+
+-- 271:Show treatments where Side_Effect_Severity equals 10
+SELECT *
+FROM `treatment - sheet1`
+WHERE Side_Effect_Severity = 10;
+
+-- 272:Display treatment records sorted by Response_Status
+SELECT *
+FROM `treatment - sheet1`
+ORDER BY Response_Status;
+
+-- 273:Show treatments where Response_Status is Stable
+SELECT *
+FROM `treatment - sheet1`
+WHERE Response_Status = 'Stable';
+
+-- 274:Display treatments where Response_Status is Progressive
+SELECT *
+FROM `treatment - sheet1`
+WHERE Response_Status = 'Progressive';
+
+-- 275:Show patient records sorted by Molecular_Subtype
+SELECT *
+FROM `patient - sheet1`
+ORDER BY Molecular_Subtype;
+
+-- 276:Display patients with Molecular_Subtype = Triple Negative
+SELECT *
+FROM `patient - sheet1`
+WHERE Molecular_Subtype = 'Triple Negative';
+
+-- 277:Show patients whose Tumor_Grade is greater than 1
+SELECT *
+FROM `patient - sheet1`
+WHERE Tumor_Grade > 1;
+
+-- 278:Display patients whose Tumor_Grade is less than 3
+SELECT *
+FROM `patient - sheet1`
+WHERE Tumor_Grade < 3;
+
+-- 279:Display treatments where Regimen is Targeted Therapy
+SELECT *
+FROM `treatment - sheet1`
+WHERE Regimen = 'Targeted Therapy';
+
+-- 280:Show treatments with Tumor_Shrinkage_Pct greater than 80
+SELECT *
+FROM `treatment - sheet1`
+WHERE Tumor_Shrinkage_Pct > 80;
+
+-- 281:Display treatments where Tumor_Shrinkage_Pct is less than 10
+SELECT *
+FROM `treatment - sheet1`
+WHERE Tumor_Shrinkage_Pct < 10;
+
+-- 282:Show patients sorted by Tumor_Grade in descending order
+SELECT *
+FROM `patient - sheet1`
+ORDER BY Tumor_Grade DESC;
+
+-- 283:Display patients whose Age_at_Diagnosis equals 50
+SELECT *
+FROM `patient - sheet1`
+WHERE Age_at_Diagnosis = 50;
+
+-- 284:Show treatments from Treatment_Round 3
+SELECT *
+FROM `treatment - sheet1`
+WHERE Treatment_Round = 3;
+
+-- 285:Display treatments sorted by CA15_3_Level in ascending order
+SELECT *
+FROM `treatment - sheet1`
+ORDER BY CA15_3_Level ASC;
+
+-- 286:Show patient records sorted by Patient_ID in descending order
+SELECT *
+FROM `patient - sheet1`
+ORDER BY Patient_ID DESC;
+
+-- 287:Display treatments where CA15_3_Level is between 20 and 80
+SELECT *
+FROM `treatment - sheet1`
+WHERE CA15_3_Level BETWEEN 20 AND 80;
+
+-- 288:Show treatments where Side_Effect_Severity is between 1 and 5
+SELECT *
+FROM `treatment - sheet1`
+WHERE Side_Effect_Severity BETWEEN 1 AND 5;
+
+-- 289:Display treatments where Side_Effect_Severity is between 6 and 10
+SELECT *
+FROM `treatment - sheet1`
+WHERE Side_Effect_Severity BETWEEN 6 AND 10;
+
+-- 290:Show patients whose tumor size is between 15 and 50 mm
+SELECT *
+FROM `patient - sheet1`
+WHERE Initial_Tumor_Size_mm BETWEEN 15 AND 50;
+
+-- 291:Display patients sorted by Initial_Tumor_Size_mm
+SELECT *
+FROM `patient - sheet1`
+ORDER BY Initial_Tumor_Size_mm;
+
+-- 292:Show treatments sorted by Tumor_Shrinkage_Pct
+SELECT *
+FROM `treatment - sheet1`
+ORDER BY Tumor_Shrinkage_Pct;
+
+-- 293:Display treatments sorted by Side_Effect_Severity
+SELECT *
+FROM `treatment - sheet1`
+ORDER BY Side_Effect_Severity;
+
+-- 294:Show treatments sorted by Treatment_Round
+SELECT *
+FROM `treatment - sheet1`
+ORDER BY Treatment_Round;
+
+-- 295:Display patients sorted by Age_at_Diagnosis
+SELECT *
+FROM `patient - sheet1`
+ORDER BY Age_at_Diagnosis;
+
+-- 296:Show Patient_ID, Regimen, and Side_Effect_Severity for treatments with side effect severity greater than 6, sorted by severity
+SELECT Patient_ID, Regimen, Side_Effect_Severity
+FROM `treatment - sheet1`
+WHERE Side_Effect_Severity > 6
+ORDER BY Side_Effect_Severity DESC;
+
+-- 297:Display Patient_ID, CA15_3_Level, and Response_Status for treatments where CA15_3_Level is above 60, sorted by CA15_3_Level
+SELECT Patient_ID, CA15_3_Level, Response_Status
+FROM `treatment - sheet1`
+WHERE CA15_3_Level > 60
+ORDER BY CA15_3_Level DESC;
+
+-- 298:Display Patient_ID, Molecular_Subtype, and Age_at_Diagnosis for patients whose age is greater than 45, sorted by Molecular_Subtype alphabetically
+SELECT Patient_ID, Molecular_Subtype, Age_at_Diagnosis
+FROM `patient - sheet1`
+WHERE Age_at_Diagnosis > 45
+ORDER BY Molecular_Subtype;
+
+-- 299:Show Patient_ID, Treatment_Round, and Regimen for treatments where Treatment_Round is greater than 1, sorted by Treatment_Round in descending order
+SELECT Patient_ID, Treatment_Round, Regimen
+FROM `treatment - sheet1`
+WHERE Treatment_Round > 1
+ORDER BY Treatment_Round DESC;
+
+-- 300:Display Patient_ID, Tumor_Shrinkage_Pct, and Side_Effect_Severity for treatments where tumor shrinkage is less than 25%, sorted by Tumor_Shrinkage_Pct
+SELECT Patient_ID, Tumor_Shrinkage_Pct, Side_Effect_Severity
+FROM `treatment - sheet1`
+WHERE Tumor_Shrinkage_Pct < 25
+ORDER BY Tumor_Shrinkage_Pct;
+
+-- 301:Count total patients
+SELECT COUNT(*) AS Total_Patients
+FROM `patient - sheet1`;
+
+-- 302:Count total treatment records
+SELECT COUNT(*) AS Total_Treatments
+FROM `treatment - sheet1`;
+
+-- 303:Count patients in each tumor grade
+SELECT Tumor_Grade, COUNT(*) AS Patient_Count
+FROM `patient - sheet1`
+GROUP BY Tumor_Grade;
+
+-- 304:Count patients by molecular subtype
+SELECT Molecular_Subtype, COUNT(*) AS Count_Subtype
+FROM `patient - sheet1`
+GROUP BY Molecular_Subtype;
+
+-- 305:Count patients with BRCA mutation
+SELECT BRCA_Mutation, COUNT(*) AS Count_BRCA
+FROM `patient - sheet1`
+GROUP BY BRCA_Mutation;
+
+-- 306:Count treatments per patient
+SELECT Patient_ID, COUNT(*) AS Treatment_Count
+FROM `treatment - sheet1`
+GROUP BY Patient_ID;
+
+-- 307:Count patients by age
+SELECT Age_at_Diagnosis, COUNT(*) AS Total
+FROM `patient - sheet1`
+GROUP BY Age_at_Diagnosis;
+
+-- 308:Count treatments by regimen
+SELECT Regimen, COUNT(*) AS Total
+FROM `treatment - sheet1`
+GROUP BY Regimen;
+
+-- 309:Count responses by status
+SELECT Response_Status, COUNT(*) AS Total
+FROM `treatment - sheet1`
+GROUP BY Response_Status;
+
+-- 310:Count treatment rounds
+SELECT Treatment_Round, COUNT(*) AS Total
+FROM `treatment - sheet1`
+GROUP BY Treatment_Round;
+
+-- 311:Average age of patients
+SELECT AVG(Age_at_Diagnosis) AS Avg_Age
+FROM `patient - sheet1`;
+
+-- 312:Average tumor size
+SELECT AVG(Initial_Tumor_Size_mm) AS Avg_Size
+FROM `patient - sheet1`;
+
+-- 313:Average tumor shrinkage by regimen
+SELECT Regimen, AVG(Tumor_Shrinkage_Pct) AS Avg_Shrinkage
+FROM `treatment - sheet1`
+GROUP BY Regimen;
+
+-- 314:Average CA15_3 level per regimen
+SELECT Regimen, AVG(CA15_3_Level)
+FROM `treatment - sheet1`
+GROUP BY Regimen;
+
+-- 315:Average side effect severity by regimen
+SELECT Regimen, AVG(Side_Effect_Severity)
+FROM `treatment - sheet1`
+GROUP BY Regimen;
+
+-- 316:Total tumor shrinkage per patient
+SELECT Patient_ID, SUM(Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1`
+GROUP BY Patient_ID;
+
+-- 317:Total CA15_3 level per patient
+SELECT Patient_ID, SUM(CA15_3_Level)
+FROM `treatment - sheet1`
+GROUP BY Patient_ID;
+
+-- 318:Total side effect severity per regimen
+SELECT Regimen, SUM(Side_Effect_Severity)
+FROM `treatment - sheet1`
+GROUP BY Regimen;
+
+-- 319:Total tumor size by tumor grade
+SELECT Tumor_Grade, SUM(Initial_Tumor_Size_mm)
+FROM `patient - sheet1`
+GROUP BY Tumor_Grade;
+
+-- 320:Total tumor shrinkage by regimen
+SELECT Regimen, SUM(Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1`
+GROUP BY Regimen;
+
+-- 321:Maximum patient age
+SELECT MAX(Age_at_Diagnosis)
+FROM `patient - sheet1`;
+
+-- 322:Maximum tumor size
+SELECT MAX(Initial_Tumor_Size_mm)
+FROM `patient - sheet1`;
+
+-- 323:Maximum tumor shrinkage per regimen
+SELECT Regimen, MAX(Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1`
+GROUP BY Regimen;
+
+-- 324:Maximum CA15_3 level by regimen
+SELECT Regimen, MAX(CA15_3_Level)
+FROM `treatment - sheet1`
+GROUP BY Regimen;
+
+-- 325:Maximum side effect severity per regimen
+SELECT Regimen, MAX(Side_Effect_Severity)
+FROM `treatment - sheet1`
+GROUP BY Regimen;
+
+-- 326:Minimum patient age
+SELECT MIN(Age_at_Diagnosis)
+FROM `patient - sheet1`;
+
+-- 327:Minimum tumor size
+SELECT MIN(Initial_Tumor_Size_mm)
+FROM `patient - sheet1`;
+
+-- 328:Minimum tumor shrinkage by regimen
+SELECT Regimen, MIN(Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1`
+GROUP BY Regimen;
+
+-- 329:Minimum CA15_3 level
+SELECT MIN(CA15_3_Level)
+FROM `treatment - sheet1`;
+
+-- 330:Minimum side effect severity by regimen
+SELECT Regimen, MIN(Side_Effect_Severity)
+FROM `treatment - sheet1`
+GROUP BY Regimen;
+
+-- 331:Regimens with average shrinkage > 50
+SELECT Regimen, AVG(Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1`
+GROUP BY Regimen
+HAVING AVG(Tumor_Shrinkage_Pct) > 50;
+
+-- 332:Tumor grades with more than 5 patients
+SELECT Tumor_Grade, COUNT(*)
+FROM `patient - sheet1`
+GROUP BY Tumor_Grade
+HAVING COUNT(*) > 5;
+
+-- 333:Patients with more than 2 treatments
+SELECT Patient_ID, COUNT(*)
+FROM `treatment - sheet1`
+GROUP BY Patient_ID
+HAVING COUNT(*) > 2;
+
+-- 334:Regimens with high side effects (>5)
+SELECT Regimen, AVG(Side_Effect_Severity)
+FROM `treatment - sheet1`
+GROUP BY Regimen
+HAVING AVG(Side_Effect_Severity) > 5;
+
+-- 335:Regimens where total shrinkage > 200
+SELECT Regimen, SUM(Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1`
+GROUP BY Regimen
+HAVING SUM(Tumor_Shrinkage_Pct) > 200;
+
+-- 336:Average tumor size by tumor grade
+SELECT Tumor_Grade, AVG(Initial_Tumor_Size_mm)
+FROM `patient - sheet1`
+GROUP BY Tumor_Grade;
+
+-- 337:Max tumor size by grade
+SELECT Tumor_Grade, MAX(Initial_Tumor_Size_mm)
+FROM `patient - sheet1`
+GROUP BY Tumor_Grade;
+
+-- 338:Min tumor size by grade
+SELECT Tumor_Grade, MIN(Initial_Tumor_Size_mm)
+FROM `patient - sheet1`
+GROUP BY Tumor_Grade;
+
+-- 339:Average CA15_3 level by response status
+SELECT Response_Status, AVG(CA15_3_Level)
+FROM `treatment - sheet1`
+GROUP BY Response_Status;
+
+-- 340:Count treatments by response status
+SELECT Response_Status, COUNT(*)
+FROM `treatment - sheet1`
+GROUP BY Response_Status;
+
+-- 341:Find the average CA15_3 level by response status where average is greater than 30
+SELECT Response_Status, AVG(CA15_3_Level)
+FROM `treatment - sheet1`
+GROUP BY Response_Status
+HAVING AVG(CA15_3_Level) > 30;
+
+-- 342:Find regimens where maximum side effect severity is greater than 7
+SELECT Regimen, MAX(Side_Effect_Severity)
+FROM `treatment - sheet1`
+GROUP BY Regimen
+HAVING MAX(Side_Effect_Severity) > 7;
+
+-- 343:Find molecular subtype groups with more than 4 patients
+SELECT Molecular_Subtype, COUNT(*)
+FROM `patient - sheet1`
+GROUP BY Molecular_Subtype
+HAVING COUNT(*) > 4;
+
+-- 344:Find tumor grades where minimum tumor size is greater than 10 mm
+SELECT Tumor_Grade, MIN(Initial_Tumor_Size_mm)
+FROM `patient - sheet1`
+GROUP BY Tumor_Grade
+HAVING MIN(Initial_Tumor_Size_mm) > 10;
+
+-- 345:Find regimens with total tumor shrinkage greater than 300
+SELECT Regimen, SUM(Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1`
+GROUP BY Regimen
+HAVING SUM(Tumor_Shrinkage_Pct) > 300;
+
+-- 346:Find response status groups with average tumor shrinkage greater than 40
+SELECT Response_Status, AVG(Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1`
+GROUP BY Response_Status
+HAVING AVG(Tumor_Shrinkage_Pct) > 40;
+
+-- 347:Find tumor grades where average tumor size is less than 25
+SELECT Tumor_Grade, AVG(Initial_Tumor_Size_mm)
+FROM `patient - sheet1`
+GROUP BY Tumor_Grade
+HAVING AVG(Initial_Tumor_Size_mm) < 25;
+
+-- 348:Count patients by BRCA mutation where count is greater than 2
+SELECT BRCA_Mutation, COUNT(*)
+FROM `patient - sheet1`
+GROUP BY BRCA_Mutation
+HAVING COUNT(*) > 2;
+
+-- 349:Find regimens where minimum tumor shrinkage is greater than 5
+SELECT Regimen, MIN(Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1`
+GROUP BY Regimen
+HAVING MIN(Tumor_Shrinkage_Pct) > 5;
+
+-- 350:Find patients with total CA15_3 level greater than 100
+SELECT Patient_ID, SUM(CA15_3_Level)
+FROM `treatment - sheet1`
+GROUP BY Patient_ID
+HAVING SUM(CA15_3_Level) > 100;
+
+-- 351:Find tumor grades with maximum tumor size greater than 50
+SELECT Tumor_Grade, MAX(Initial_Tumor_Size_mm)
+FROM `patient - sheet1`
+GROUP BY Tumor_Grade
+HAVING MAX(Initial_Tumor_Size_mm) > 50;
+
+-- 352:Find molecular subtype groups where average age is greater than 55
+SELECT Molecular_Subtype, AVG(Age_at_Diagnosis)
+FROM `patient - sheet1`
+GROUP BY Molecular_Subtype
+HAVING AVG(Age_at_Diagnosis) > 55;
+
+-- 353:Find regimens with more than 5 treatment records
+SELECT Regimen, COUNT(*)
+FROM `treatment - sheet1`
+GROUP BY Regimen
+HAVING COUNT(*) > 5;
+
+-- 354:Find response status groups where minimum side effect severity is greater than 2
+SELECT Response_Status, MIN(Side_Effect_Severity)
+FROM `treatment - sheet1`
+GROUP BY Response_Status
+HAVING MIN(Side_Effect_Severity) > 2;
+
+-- 355:Find tumor grades with average patient age greater than 60
+SELECT Tumor_Grade, AVG(Age_at_Diagnosis)
+FROM `patient - sheet1`
+GROUP BY Tumor_Grade
+HAVING AVG(Age_at_Diagnosis) > 60;
+
+-- 356:Find regimens where total side effect severity exceeds 20
+SELECT Regimen, SUM(Side_Effect_Severity)
+FROM `treatment - sheet1`
+GROUP BY Regimen
+HAVING SUM(Side_Effect_Severity) > 20;
+
+-- 357:Find response status groups where maximum CA15_3 level exceeds 80
+SELECT Response_Status, MAX(CA15_3_Level)
+FROM `treatment - sheet1`
+GROUP BY Response_Status
+HAVING MAX(CA15_3_Level) > 80;
+
+-- 358:Find tumor grades with more than 3 patients
+SELECT Tumor_Grade, COUNT(*)
+FROM `patient - sheet1`
+GROUP BY Tumor_Grade
+HAVING COUNT(*) > 3;
+
+-- 359:Find molecular subtype groups where minimum age is greater than 30
+SELECT Molecular_Subtype, MIN(Age_at_Diagnosis)
+FROM `patient - sheet1`
+GROUP BY Molecular_Subtype
+HAVING MIN(Age_at_Diagnosis) > 30;
+
+-- 360:Find regimens with average CA15_3 level greater than 40
+SELECT Regimen, AVG(CA15_3_Level)
+FROM `treatment - sheet1`
+GROUP BY Regimen
+HAVING AVG(CA15_3_Level) > 40;
+
+-- 361:Find patients with more than 2 treatments
+SELECT Patient_ID, COUNT(*)
+FROM `patient - sheet1`
+GROUP BY Patient_ID
+HAVING COUNT(*) > 2;
+
+-- 362:Find response status groups with total tumor shrinkage greater than 200
+SELECT Response_Status, SUM(Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1`
+GROUP BY Response_Status
+HAVING SUM(Tumor_Shrinkage_Pct) > 200;
+
+-- 363:Find regimens where maximum tumor shrinkage is above 80
+SELECT Regimen, MAX(Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1`
+GROUP BY Regimen
+HAVING MAX(Tumor_Shrinkage_Pct) > 80;
+
+-- 364:Find tumor grades where minimum tumor size is below 5
+SELECT Tumor_Grade, MIN(Initial_Tumor_Size_mm)
+FROM `patient - sheet1`
+GROUP BY Tumor_Grade
+HAVING MIN(Initial_Tumor_Size_mm) < 5;
+
+-- 365:Find molecular subtype groups with maximum age greater than 70
+SELECT Molecular_Subtype, MAX(Age_at_Diagnosis)
+FROM `patient - sheet1`
+GROUP BY Molecular_Subtype
+HAVING MAX(Age_at_Diagnosis) > 70;
+
+-- 366:Count the number of distinct patients treated under each regimen
+SELECT Regimen, COUNT(DISTINCT Patient_ID)
+FROM `treatment - sheet1`
+GROUP BY Regimen;
+
+-- 367:Count the number of distinct patients for each response status
+SELECT Response_Status, COUNT(DISTINCT Patient_ID)
+FROM `treatment - sheet1`
+GROUP BY Response_Status;
+
+-- 368:Find the number of different molecular subtypes within each tumor grade.
+
+SELECT Tumor_Grade, COUNT(DISTINCT Molecular_Subtype)
+FROM Patient
+GROUP BY Tumor_Grade;
+
+-- 369: Find regimens where the average side effect severity is less than 5.
+SELECT Regimen, AVG(Side_Effect_Severity)
+FROM `treatment - sheet1`
+GROUP BY Regimen
+HAVING AVG(Side_Effect_Severity) < 5;
+
+-- 370: Find response status groups where the average tumor shrinkage is less than 30%.
+SELECT Response_Status, AVG(Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1`
+GROUP BY Response_Status
+HAVING AVG(Tumor_Shrinkage_Pct) < 30;
+
+-- 371: Count the number of patients in each molecular subtype.
+SELECT Molecular_Subtype, COUNT(*)
+FROM `patient - sheet1`
+GROUP BY Molecular_Subtype;
+
+-- 372: Find the average initial tumor size for each tumor grade.
+SELECT Tumor_Grade, AVG(Initial_Tumor_Size_mm)
+FROM `patient - sheet1`
+GROUP BY Tumor_Grade;
+
+-- 373: Find the minimum side effect severity for each treatment regimen.
+SELECT Regimen, MIN(Side_Effect_Severity)
+FROM `treatment - sheet1`
+GROUP BY Regimen;
+
+-- 374: Find the maximum CA15_3 level recorded for each regimen.
+SELECT Regimen, MAX(CA15_3_Level)
+FROM `treatment - sheet1`
+GROUP BY Regimen;
+
+-- 375: Find the total CA15_3 level for each response status.
+SELECT Response_Status, SUM(CA15_3_Level)
+FROM `treatment - sheet1`
+GROUP BY Response_Status;
+
+-- 376: Find the total tumor size of patients grouped by tumor grade.
+SELECT Tumor_Grade, SUM(Initial_Tumor_Size_mm)
+FROM `patient - sheet1`
+GROUP BY Tumor_Grade;
+
+-- 377: Find the average tumor size for each molecular subtype.
+SELECT Molecular_Subtype, AVG(Initial_Tumor_Size_mm)
+FROM `patient - sheet1`
+GROUP BY Molecular_Subtype;
+
+-- 378: Find the average tumor shrinkage percentage for each regimen.
+SELECT Regimen, AVG(Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1`
+GROUP BY Regimen;
+
+-- 379: Find the minimum tumor shrinkage percentage for each response status.
+SELECT Response_Status, MIN(Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1`
+GROUP BY Response_Status;
+
+-- 380: Find the average side effect severity experienced by each patient.
+SELECT Patient_ID, AVG(Side_Effect_Severity)
+FROM `treatment - sheet1`
+GROUP BY Patient_ID;
+
+-- 381:Find the number of treatments given in each treatment round
+SELECT Treatment_Round, COUNT(*)
+FROM `treatment - sheet1`
+GROUP BY Treatment_Round;
+
+-- 382:Find the average tumor shrinkage for each treatment round.
+
+SELECT Treatment_Round, AVG(Tumor_Shrinkage_Pct)
+FROM Treatment
+GROUP BY Treatment_Round;
+
+-- 383: Find the maximum side effect severity in each treatment round.
+SELECT Treatment_Round, MAX(Side_Effect_Severity)
+FROM `treatment - sheet1`
+GROUP BY Treatment_Round;
+
+-- 384: Find the minimum CA15_3 level recorded in each treatment round.
+SELECT Treatment_Round, MIN(CA15_3_Level)
+FROM `treatment - sheet1`
+GROUP BY Treatment_Round;
+
+-- 385: Find treatment rounds where the average tumor shrinkage is greater than 35%.
+SELECT Treatment_Round, AVG(Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1`
+GROUP BY Treatment_Round
+HAVING AVG(Tumor_Shrinkage_Pct) > 35;
+
+-- 386: Find regimens where the total number of treatments is greater than 4.
+SELECT Regimen, COUNT(*)
+FROM `treatment - sheet1`
+GROUP BY Regimen
+HAVING COUNT(*) > 4;
+
+-- 387: Find response status groups where the average side effect severity is greater than 3.
+SELECT Response_Status, AVG(Side_Effect_Severity)
+FROM `treatment - sheet1`
+GROUP BY Response_Status
+HAVING AVG(Side_Effect_Severity) > 3;
+
+-- 388: Find tumor grades where the maximum tumor size is greater than 45 mm.
+SELECT Tumor_Grade, MAX(Initial_Tumor_Size_mm)
+FROM `patient - sheet1`
+GROUP BY Tumor_Grade
+HAVING MAX(Initial_Tumor_Size_mm) > 45;
+
+-- 389: Find molecular subtypes where the minimum tumor size is less than 10 mm.
+SELECT Molecular_Subtype, MIN(Initial_Tumor_Size_mm)
+FROM `patient - sheet1`
+GROUP BY Molecular_Subtype
+HAVING MIN(Initial_Tumor_Size_mm) < 10;
+
+-- 390: Find BRCA mutation groups with more than 3 patients.
+
+SELECT BRCA_Mutation, COUNT(*)
+FROM `patient - sheet1`
+GROUP BY BRCA_Mutation
+HAVING COUNT(*) > 3;
+
+-- 391: Find regimens where the average CA15_3 level is less than 50.
+SELECT Regimen, AVG(CA15_3_Level)
+FROM `treatment - sheet1`
+GROUP BY Regimen
+HAVING AVG(CA15_3_Level) < 50;
+
+-- 392: Find response status groups where the minimum tumor shrinkage is greater than 10%.
+SELECT Response_Status, MIN(Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1`
+GROUP BY Response_Status
+HAVING MIN(Tumor_Shrinkage_Pct) > 10;
+
+-- 393: Find patients where the maximum side effect severity is greater than 8.
+SELECT Patient_ID, MAX(Side_Effect_Severity)
+FROM `treatment - sheet1`
+GROUP BY Patient_ID
+HAVING MAX(Side_Effect_Severity) > 8;
+
+-- 394: Find tumor grades where the total tumor size exceeds 200 mm.
+SELECT Tumor_Grade, SUM(Initial_Tumor_Size_mm)
+FROM `patient - sheet1`
+GROUP BY Tumor_Grade
+HAVING SUM(Initial_Tumor_Size_mm) > 200;
+
+-- 395: Find molecular subtypes where the average patient age is less than 45.
+SELECT Molecular_Subtype, AVG(Age_at_Diagnosis)
+FROM `patient - sheet1`
+GROUP BY Molecular_Subtype
+HAVING AVG(Age_at_Diagnosis) < 45;
+
+-- 396: Find treatment rounds where the total CA15_3 level exceeds 300.
+
+SELECT Treatment_Round, SUM(CA15_3_Level)
+FROM `treatment - sheet1`
+GROUP BY Treatment_Round
+HAVING SUM(CA15_3_Level) > 300;
+
+-- 397: Find regimens where the minimum tumor shrinkage is below 5%.
+
+SELECT Regimen, MIN(Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1`
+GROUP BY Regimen
+HAVING MIN(Tumor_Shrinkage_Pct) < 5;
+
+-- 398: Find response status groups where the maximum side effect severity is greater than 6.
+
+SELECT Response_Status, MAX(Side_Effect_Severity)
+FROM `treatment - sheet1`
+GROUP BY Response_Status
+HAVING MAX(Side_Effect_Severity) > 6;
+
+-- 399: Find tumor grades where the average tumor size is between 20 and 40 mm.
+SELECT Tumor_Grade, AVG(Initial_Tumor_Size_mm)
+FROM `patient - sheet1`
+GROUP BY Tumor_Grade
+HAVING AVG(Initial_Tumor_Size_mm) BETWEEN 20 AND 40;
+
+-- 400: Find patients whose total tumor shrinkage exceeds 100% across all treatments.
+SELECT Patient_ID, SUM(Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1`
+GROUP BY Patient_ID
+HAVING SUM(Tumor_Shrinkage_Pct) > 100;
+
+-- 401:Show patient age with treatment regimen
+SELECT p.Patient_ID, p.Age_at_Diagnosis, t.Regimen
+FROM `patient - sheet1`p
+INNER JOIN `treatment - sheet1`t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 402:Show patient subtype with treatment response
+SELECT p.Patient_ID, p.Molecular_Subtype, t.Response_Status
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 403:Show tumor grade with tumor shrinkage
+SELECT p.Patient_ID, p.Tumor_Grade, t.Tumor_Shrinkage_Pct
+FROM `patient - sheet1`p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 404:Show patient age and CA15_3 level
+SELECT p.Patient_ID, p.Age_at_Diagnosis, t.CA15_3_Level
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 405:Show initial tumor size with treatment regimen
+SELECT p.Patient_ID, p.Initial_Tumor_Size_mm, t.Regimen
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 406:Show all patients with treatment rounds
+SELECT p.Patient_ID, t.Treatment_Round
+FROM `patient - sheet1`p
+LEFT JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 407:Show patients and response status
+SELECT p.Patient_ID, p.Molecular_Subtype, t.Response_Status
+FROM `patient - sheet1` p
+LEFT JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 408:Show patients and side effect severity
+SELECT p.Patient_ID, t.Side_Effect_Severity
+FROM `patient - sheet1` p
+LEFT JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 409:Show tumor grade with treatment round
+SELECT p.Patient_ID, p.Tumor_Grade, t.Treatment_Round
+FROM `patient - sheet1` p
+LEFT JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 410:Show BRCA mutation with treatment regimen
+SELECT p.Patient_ID, p.BRCA_Mutation, t.Regimen
+FROM `patient - sheet1` p
+LEFT JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 411:Show treatment regimen and patient age
+SELECT t.Regimen, p.Age_at_Diagnosis
+FROM `patient - sheet1` p
+RIGHT JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 412:Show treatment response and tumor grade
+SELECT t.Response_Status, p.Tumor_Grade
+FROM `patient - sheet1` p
+RIGHT JOIN `treatment - sheet1`t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 413:Show CA15_3 level with patient subtype
+SELECT t.CA15_3_Level, p.Molecular_Subtype
+FROM `patient - sheet1` p
+RIGHT JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 414:Show tumor shrinkage with tumor size
+SELECT t.Tumor_Shrinkage_Pct, p.Initial_Tumor_Size_mm
+FROM `patient - sheet1` p
+RIGHT JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 415:Show side effects with patient age
+SELECT t.Side_Effect_Severity, p.Age_at_Diagnosis
+FROM `patient - sheet1` p
+RIGHT JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 416:Order patients by tumor shrinkage
+SELECT p.Patient_ID, t.Tumor_Shrinkage_Pct
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+ORDER BY t.Tumor_Shrinkage_Pct DESC;
+
+-- 417:Order by age
+SELECT p.Patient_ID, p.Age_at_Diagnosis, t.Regimen
+FROM `patient - sheet1`p
+JOIN `treatment - sheet1`t
+ON p.Patient_ID = t.Patient_ID
+ORDER BY p.Age_at_Diagnosis;
+
+-- 418:Order by CA15_3 level
+SELECT p.Patient_ID, t.CA15_3_Level
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+ORDER BY t.CA15_3_Level DESC;
+
+-- 419:Patients with tumor shrinkage > 50
+SELECT p.Patient_ID, t.Tumor_Shrinkage_Pct
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE t.Tumor_Shrinkage_Pct > 50;
+
+-- 420:Patients with severe side effects
+SELECT p.Patient_ID, t.Side_Effect_Severity
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE t.Side_Effect_Severity > 7;
+
+-- 421:Patients with BRCA mutation
+SELECT p.Patient_ID, p.BRCA_Mutation, t.Regimen
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE p.BRCA_Mutation = 'Yes';
+
+-- 422:Complete response patients
+SELECT p.Patient_ID, t.Response_Status
+FROM Patient p
+JOIN Treatment t
+ON p.Patient_ID = t.Patient_ID
+WHERE t.Response_Status = 'Complete';
+
+-- 423:Average tumor shrinkage per tumor grade
+SELECT p.Tumor_Grade, AVG(t.Tumor_Shrinkage_Pct)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1`t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY p.Tumor_Grade;
+
+-- 424:Count patients per regimen
+SELECT t.Regimen, COUNT(p.Patient_ID)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY t.Regimen;
+
+-- 425:Average CA15_3 level by subtype
+SELECT p.Molecular_Subtype, AVG(t.CA15_3_Level)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY p.Molecular_Subtype;
+
+-- 426:Maximum tumor shrinkage by tumor grade
+SELECT p.tumor_grade ,max(t.tumor_shrinkage_pct)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.patient_ID = t.patient_ID
+GROUP BY p.tumor_grade;
+
+-- 427:Minimum CA15_3 level by subtype
+SELECT p.Molecular_Subtype, MIN(t.CA15_3_Level) AS Min_CA15_3
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY p.Molecular_Subtype;
+
+-- 428:Average side effect severity by regimen
+SELECT t.Regimen, AVG(t.Side_Effect_Severity) AS Avg_Severity
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY t.Regimen;
+
+-- 429:Count treatments per patient
+SELECT p.Patient_ID, COUNT(t.Treatment_Round) AS Treatment_Count
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY p.Patient_ID;
+
+-- 430:Count patients per molecular subtype
+SELECT p.Molecular_Subtype, COUNT(p.Patient_ID) AS Patient_Count
+FROM `patient - sheet1` p
+GROUP BY p.Molecular_Subtype;
+
+-- 431:Highest tumor shrinkage per regimen
+SELECT t.Regimen, MAX(t.Tumor_Shrinkage_Pct) AS Max_Shrinkage
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY t.Regimen;
+
+-- 432:Lowest tumor shrinkage per regimen
+SELECT t.Regimen, MIN(t.Tumor_Shrinkage_Pct) AS Min_Shrinkage
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY t.Regimen;
+
+-- 433:Average tumor shrinkage per treatment round
+SELECT t.Treatment_Round, AVG(t.Tumor_Shrinkage_Pct) AS Avg_Shrinkage
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY t.Treatment_Round;
+
+-- 434:Patients with tumor shrinkage above average
+SELECT p.Patient_ID, t.Tumor_Shrinkage_Pct
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE t.Tumor_Shrinkage_Pct >
+(
+SELECT AVG(Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1`
+);
+
+-- 435:Patients with CA15_3 level above average
+SELECT p.Patient_ID, t.CA15_3_Level
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE t.CA15_3_Level >
+(
+SELECT AVG(CA15_3_Level)
+FROM `treatment - sheet1`
+);
+
+-- 436:Patients with tumor size > 30 mm and partial response
+SELECT p.Patient_ID, p.Initial_Tumor_Size_mm, t.Response_Status
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE p.Initial_Tumor_Size_mm > 30
+AND t.Response_Status = 'Partial';
+
+-- 437:Patients with BRCA mutation and severe side effects
+SELECT p.Patient_ID, p.BRCA_Mutation, t.Side_Effect_Severity
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE p.BRCA_Mutation = 'Yes'
+AND t.Side_Effect_Severity > 7;
+
+-- 438:Patients with grade 3 tumor and complete response
+SELECT p.Patient_ID, p.Tumor_Grade, t.Response_Status
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE p.Tumor_Grade = 3
+AND t.Response_Status = 'Complete';
+
+-- 439:Join and filter age > 60
+SELECT p.Patient_ID, p.Age_at_Diagnosis, t.Regimen
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE p.Age_at_Diagnosis > 60;
+
+-- 440:Join and filter tumor grade = 2
+SELECT p.Patient_ID, p.Tumor_Grade, t.Regimen
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE p.Tumor_Grade = 2;
+
+-- 441:Join with DISTINCT regimens
+SELECT DISTINCT t.Regimen
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 442:Join with DISTINCT molecular subtypes
+SELECT DISTINCT p.Molecular_Subtype
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 443:Join with LIMIT 10
+SELECT p.Patient_ID, t.Regimen
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+LIMIT 10;
+
+-- 444:Join and order by tumor grade
+SELECT p.Patient_ID, p.Tumor_Grade, t.Regimen
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+ORDER BY p.Tumor_Grade DESC;
+
+-- 445:	Join and order by treatment round
+SELECT p.Patient_ID, t.Treatment_Round
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+ORDER BY t.Treatment_Round;
+
+-- 446:Join with HAVING AVG shrinkage > 40
+SELECT t.Regimen, AVG(t.Tumor_Shrinkage_Pct) AS Avg_Shrinkage
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY t.Regimen
+HAVING AVG(t.Tumor_Shrinkage_Pct) > 40;
+
+-- 447:Join with HAVING COUNT > 5
+SELECT t.Regimen, COUNT(*) AS Total
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY t.Regimen
+HAVING COUNT(*) > 5;
+
+-- 448:Join with CASE for response categories
+SELECT p.Patient_ID,
+CASE
+WHEN t.Response_Status = 'Complete' THEN 'Full Recovery'
+WHEN t.Response_Status = 'Partial' THEN 'Improving'
+ELSE 'No Change'
+END AS Response_Category
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 449:Join with CASE for severity levels
+SELECT p.Patient_ID,
+CASE
+WHEN t.Side_Effect_Severity >= 8 THEN 'Severe'
+WHEN t.Side_Effect_Severity >= 4 THEN 'Moderate'
+ELSE 'Mild'
+END AS Severity_Level
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 450:Average tumor size by regimen
+SELECT t.Regimen, AVG(p.Initial_Tumor_Size_mm) AS Avg_Tumor_Size
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY t.Regimen;
+
+-- 451:Maximum CA15_3 level by subtype
+SELECT p.Molecular_Subtype, MAX(t.CA15_3_Level)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY p.Molecular_Subtype;
+
+-- 452:Minimum side effect severity by regimen
+SELECT t.Regimen, MIN(t.Side_Effect_Severity)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY t.Regimen;
+
+-- 453:Total treatment rounds per subtype
+SELECT p.Molecular_Subtype, COUNT(t.Treatment_Round)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY p.Molecular_Subtype;
+
+-- 454:Average patient age by regimen
+SELECT t.Regimen, AVG(p.Age_at_Diagnosis)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY t.Regimen;
+
+-- 455:Patients with tumor size < 20
+SELECT p.Patient_ID, p.Initial_Tumor_Size_mm, t.Regimen
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE p.Initial_Tumor_Size_mm < 20;
+
+-- 456:Patients with side effects < 3
+SELECT p.Patient_ID, t.Side_Effect_Severity
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE t.Side_Effect_Severity < 3;
+
+-- 457:Patients with CA15_3 level < 10
+SELECT p.Patient_ID, t.CA15_3_Level
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE t.CA15_3_Level < 10;
+
+-- 458:Patients age between 40 and 60
+SELECT p.Patient_ID, p.Age_at_Diagnosis, t.Regimen
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE p.Age_at_Diagnosis BETWEEN 40 AND 60;
+
+-- 451:Patients with tumor grade 1
+SELECT p.Patient_ID, p.Tumor_Grade, t.Regimen
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE p.Tumor_Grade = 1;
+
+-- 452:Order by tumor size
+SELECT p.Patient_ID, p.Initial_Tumor_Size_mm, t.Regimen
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+ORDER BY p.Initial_Tumor_Size_mm DESC;
+
+-- 453:Order by side effects
+SELECT p.Patient_ID, t.Side_Effect_Severity
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+ORDER BY t.Side_Effect_Severity DESC;
+
+-- 454:Order by CA15_3
+SELECT p.Patient_ID, t.CA15_3_Level
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+ORDER BY t.CA15_3_Level;
+
+-- 455:Distinct patient age groups
+SELECT DISTINCT p.Age_at_Diagnosis
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 456:Distinct tumor grades
+SELECT DISTINCT p.Tumor_Grade
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 457:Distinct response status
+SELECT DISTINCT t.Response_Status
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 458:Regimens with average CA15_3 > 20
+SELECT t.Regimen, AVG(t.CA15_3_Level)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY t.Regimen
+HAVING AVG(t.CA15_3_Level) > 20;
+
+-- 459:Subtypes with more than 10 patients
+SELECT p.Molecular_Subtype, COUNT(*)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY p.Molecular_Subtype
+HAVING COUNT(*) > 10;
+
+-- 450:Patients with maximum tumor shrinkage
+SELECT p.Patient_ID, t.Tumor_Shrinkage_Pct
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE t.Tumor_Shrinkage_Pct =
+(
+SELECT MAX(Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1`
+);
+
+-- 451:Patients with minimum CA15_3
+SELECT p.Patient_ID, t.CA15_3_Level
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE t.CA15_3_Level =
+(
+SELECT MIN(CA15_3_Level)
+FROM `treatment - sheet1`
+);
+
+-- 452:Tumor size category
+SELECT p.Patient_ID,
+CASE
+WHEN p.Initial_Tumor_Size_mm > 40 THEN 'Large'
+WHEN p.Initial_Tumor_Size_mm > 20 THEN 'Medium'
+ELSE 'Small'
+END AS Tumor_Size_Category
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 453:Age category
+SELECT p.Patient_ID,
+CASE
+WHEN p.Age_at_Diagnosis > 60 THEN 'Senior'
+WHEN p.Age_at_Diagnosis > 40 THEN 'Middle Age'
+ELSE 'Young'
+END AS Age_Group
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 454:Average tumor size by subtyp
+SELECT p.Molecular_Subtype, AVG(p.Initial_Tumor_Size_mm) AS Avg_Tumor_Size
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY p.Molecular_Subtype;
+
+-- 455:Maximum tumor size by regimen
+SELECT t.Regimen, MAX(p.Initial_Tumor_Size_mm) AS Max_Tumor_Size
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY t.Regimen;
+
+-- 456:Minimum tumor size by subtype
+SELECT p.Molecular_Subtype, MIN(p.Initial_Tumor_Size_mm) AS Min_Tumor_Size
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY p.Molecular_Subtype;
+
+-- 457:Average side effects by subtype
+SELECT p.Molecular_Subtype, AVG(t.Side_Effect_Severity) AS Avg_Side_Effect
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY p.Molecular_Subtype;
+
+-- 458:Count treatments by regimen
+SELECT t.Regimen, COUNT(*) AS Treatment_Count
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY t.Regimen;
+
+-- 459:Count patients by tumor grade
+SELECT p.Tumor_Grade, COUNT(p.Patient_ID) AS Patient_Count
+FROM `patient - sheet1` p
+GROUP BY p.Tumor_Grade;
+
+-- 460:Average CA15_3 by tumor grade
+SELECT p.Tumor_Grade, AVG(t.CA15_3_Level) AS Avg_CA15_3
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY p.Tumor_Grade;
+
+-- 461:Highest tumor shrinkage by subtype
+SELECT p.Molecular_Subtype, MAX(t.Tumor_Shrinkage_Pct) AS Max_Shrinkage
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY p.Molecular_Subtype;
+
+-- 462:Lowest tumor shrinkage by subtype
+SELECT p.Molecular_Subtype, MIN(t.Tumor_Shrinkage_Pct) AS Min_Shrinkage
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY p.Molecular_Subtype;
+
+-- 463:Count complete responses by regimen
+SELECT t.Regimen, COUNT(*) AS Complete_Response_Count
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE t.Response_Status = 'Complete'
+GROUP BY t.Regimen;
+
+-- 464:Count partial responses by regimen
+SELECT t.Regimen, COUNT(*) AS Partial_Response_Count
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE t.Response_Status = 'Partial'
+GROUP BY t.Regimen;
+
+-- 465:Count stable responses by regimen
+SELECT t.Regimen, COUNT(*) AS Stable_Response_Count
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE t.Response_Status = 'Stable'
+GROUP BY t.Regimen;
+
+-- 466:Patients with tumor size above average
+SELECT p.Patient_ID, p.Initial_Tumor_Size_mm
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE p.Initial_Tumor_Size_mm >
+(
+SELECT AVG(Initial_Tumor_Size_mm)
+FROM `patient - sheet1`
+);
+
+-- 467:Patients with CA15_3 below average
+SELECT p.Patient_ID, t.CA15_3_Level
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE t.CA15_3_Level <
+(
+SELECT AVG(CA15_3_Level)
+FROM `treatment - sheet1`
+);
+
+-- 468:Patients with tumor grade above average
+SELECT p.Patient_ID, p.Tumor_Grade
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE p.Tumor_Grade >
+(
+SELECT AVG(Tumor_Grade)
+FROM `patient - sheet1`
+);
+
+-- 469:Patients with maximum tumor shrinkage
+SELECT p.Patient_ID, t.Tumor_Shrinkage_Pct
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE t.Tumor_Shrinkage_Pct =
+(
+SELECT MAX(Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1`
+);
+
+-- 470:Patients with minimum CA15_3 level
+SELECT p.Patient_ID, t.CA15_3_Level
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE t.CA15_3_Level =
+(
+SELECT MIN(CA15_3_Level)
+FROM `treatment - sheet1`
+);
+
+-- 471:Patients older than average age
+SELECT p.Patient_ID, p.Age_at_Diagnosis
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE p.Age_at_Diagnosis >
+(
+SELECT AVG(Age_at_Diagnosis)
+FROM `patient - sheet1`
+);
+
+-- 472:Patients with tumor size above average
+SELECT p.Patient_ID, p.Initial_Tumor_Size_mm
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE p.Initial_Tumor_Size_mm >
+(
+SELECT AVG(Initial_Tumor_Size_mm)
+FROM `patient - sheet1`
+);
+
+-- 473:Patients with side effects above average
+SELECT p.Patient_ID, t.Side_Effect_Severity
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE t.Side_Effect_Severity >
+(
+SELECT AVG(Side_Effect_Severity)
+FROM `treatment - sheet1`
+);
+
+-- 474:Age > 50 and tumor shrinkage > 40
+SELECT p.Patient_ID, p.Age_at_Diagnosis, t.Tumor_Shrinkage_Pct
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE p.Age_at_Diagnosis > 50
+AND t.Tumor_Shrinkage_Pct > 40;
+
+-- 475:BRCA mutation and severe side effects
+SELECT p.Patient_ID, p.BRCA_Mutation, t.Side_Effect_Severity
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE p.BRCA_Mutation = 'Yes'
+AND t.Side_Effect_Severity > 7;
+
+-- 476:Grade 3 tumor and CA15_3 > 20
+SELECT p.Patient_ID, p.Tumor_Grade, t.CA15_3_Level
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE p.Tumor_Grade = 3
+AND t.CA15_3_Level > 20;
+
+-- 477:Regimens with average shrinkage above dataset average
+SELECT t.Regimen, AVG(t.Tumor_Shrinkage_Pct)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY t.Regimen
+HAVING AVG(t.Tumor_Shrinkage_Pct) >
+(
+SELECT AVG(Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1`
+);
+
+-- 478:Subtypes with more than 3 patients
+SELECT p.Molecular_Subtype, COUNT(*)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY p.Molecular_Subtype
+HAVING COUNT(*) > 3;
+
+-- 479:Tumor grades with average CA15_3 > 15
+SELECT p.Tumor_Grade, AVG(t.CA15_3_Level)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY p.Tumor_Grade
+HAVING AVG(t.CA15_3_Level) > 15;
+
+-- 480:Tumor shrinkage category
+SELECT p.Patient_ID,
+CASE
+WHEN t.Tumor_Shrinkage_Pct > 60 THEN 'Excellent'
+WHEN t.Tumor_Shrinkage_Pct > 30 THEN 'Moderate'
+ELSE 'Low'
+END AS Shrinkage_Level
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 481:Age group classification
+SELECT p.Patient_ID,
+CASE
+WHEN p.Age_at_Diagnosis > 65 THEN 'Senior'
+WHEN p.Age_at_Diagnosis > 40 THEN 'Middle Age'
+ELSE 'Young'
+END AS Age_Group
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 482:Patients with shrinkage higher than their regimen average
+SELECT p.Patient_ID, t.Regimen, t.Tumor_Shrinkage_Pct
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE t.Tumor_Shrinkage_Pct >
+(
+SELECT AVG(t2.Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1` t2
+WHERE t2.Regimen = t.Regimen
+);
+
+-- 483:Patients with CA15_3 higher than regimen average
+SELECT p.Patient_ID, t.Regimen, t.CA15_3_Level
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE t.CA15_3_Level >
+(
+SELECT AVG(t2.CA15_3_Level)
+FROM `treatment - sheet1` t2
+WHERE t2.Regimen = t.Regimen
+);
+
+-- 484:Regimen statistics
+SELECT t.Regimen,
+AVG(t.Tumor_Shrinkage_Pct) AS Avg_Shrinkage,
+MAX(t.Tumor_Shrinkage_Pct) AS Max_Shrinkage,
+MIN(t.Tumor_Shrinkage_Pct) AS Min_Shrinkage
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY t.Regimen;
+
+-- 485:Tumor grade statistics
+SELECT p.Tumor_Grade,
+AVG(p.Initial_Tumor_Size_mm),
+MAX(p.Initial_Tumor_Size_mm),
+MIN(p.Initial_Tumor_Size_mm)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY p.Tumor_Grade;
+
+-- 486:Patients with highest CA15_3 in each regimen
+SELECT p.Patient_ID, t.Regimen, t.CA15_3_Level
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE t.CA15_3_Level =
+(
+SELECT MAX(t2.CA15_3_Level)
+FROM `treatment - sheet1` t2
+WHERE t2.Regimen = t.Regimen
+);
+
+-- 487:Patients with lowest tumor shrinkage in each regimen
+SELECT p.Patient_ID, t.Regimen, t.Tumor_Shrinkage_Pct
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE t.Tumor_Shrinkage_Pct =
+(
+SELECT MIN(t2.Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1` t2
+WHERE t2.Regimen = t.Regimen
+);
+
+-- 488:Cumulative tumor shrinkage
+SELECT p.Patient_ID, t.Treatment_Round, t.Tumor_Shrinkage_Pct,
+SUM(t.Tumor_Shrinkage_Pct) OVER (ORDER BY t.Treatment_Round) AS cumulative_shrinkage
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 489:Percentile ranking of tumor shrinkage
+SELECT p.Patient_ID, t.Tumor_Shrinkage_Pct,
+PERCENT_RANK() OVER (ORDER BY t.Tumor_Shrinkage_Pct) AS percentile_rank
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 490:Compare patient shrinkage with global average
+SELECT p.Patient_ID, t.Tumor_Shrinkage_Pct,
+(SELECT AVG(Tumor_Shrinkage_Pct) FROM `treatment - sheet1`) AS overall_avg
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 491:Average tumor shrinkage by regimen
+SELECT t.Regimen, ROUND(AVG(t.Tumor_Shrinkage_Pct),2) AS Avg_Shrinkage
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY t.Regimen;
+
+-- 492:Average CA15_3 level by subtype
+SELECT p.Molecular_Subtype, ROUND(AVG(t.CA15_3_Level),2)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY p.Molecular_Subtype;
+
+-- 493:Average tumor size by tumor grade
+SELECT p.Tumor_Grade, ROUND(AVG(p.Initial_Tumor_Size_mm),2)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY p.Tumor_Grade;
+
+-- 494:Average side effect severity by regimen
+SELECT t.Regimen, ROUND(AVG(t.Side_Effect_Severity),2)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY t.Regimen;
+
+-- 495:Average patient age by regimen
+SELECT t.Regimen, ROUND(AVG(p.Age_at_Diagnosis),1)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY t.Regimen;
+
+-- 496:Total tumor shrinkage by regimen
+SELECT t.Regimen, ROUND(SUM(t.Tumor_Shrinkage_Pct),2)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY t.Regimen;
+
+-- 497:Total CA15_3 level by subtype
+SELECT p.Molecular_Subtype, ROUND(SUM(t.CA15_3_Level),2)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY p.Molecular_Subtype;
+
+-- 498:Total tumor size by grade
+SELECT p.Tumor_Grade, ROUND(SUM(p.Initial_Tumor_Size_mm),2)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY p.Tumor_Grade;
+
+-- 499:Total side effects by regimen
+SELECT t.Regimen, ROUND(SUM(t.Side_Effect_Severity),2)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY t.Regimen;
+
+-- 500:Total treatment rounds by regimen
+SELECT t.Regimen, ROUND(SUM(t.Treatment_Round),2)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY t.Regimen;
+
+-- 501:Rounded tumor shrinkage
+SELECT p.Patient_ID, ROUND(t.Tumor_Shrinkage_Pct,1)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 502:Rounded CA15_3 level
+SELECT p.Patient_ID, ROUND(t.CA15_3_Level,1)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 503:Rounded tumor size
+SELECT p.Patient_ID, ROUND(p.Initial_Tumor_Size_mm,1)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 504:Rounded side effect severity
+SELECT p.Patient_ID, ROUND(t.Side_Effect_Severity,0)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 505:Rounded patient age
+SELECT p.Patient_ID, ROUND(p.Age_at_Diagnosis,0)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 506:Regimens with rounded average shrinkage > 40
+SELECT t.Regimen, ROUND(AVG(t.Tumor_Shrinkage_Pct),2)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY t.Regimen
+HAVING ROUND(AVG(t.Tumor_Shrinkage_Pct),2) > 40;
+
+-- 507:Subtypes with rounded average CA15_3 > 20
+SELECT p.Molecular_Subtype, ROUND(AVG(t.CA15_3_Level),2)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY p.Molecular_Subtype
+HAVING ROUND(AVG(t.CA15_3_Level),2) > 20;
+
+-- 508:Grades with rounded average tumor size > 30
+SELECT p.Tumor_Grade, ROUND(AVG(p.Initial_Tumor_Size_mm),2)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY p.Tumor_Grade
+HAVING ROUND(AVG(p.Initial_Tumor_Size_mm),2) > 30;
+
+-- 509:Order by rounded shrinkage
+SELECT p.Patient_ID, ROUND(t.Tumor_Shrinkage_Pct,2)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+ORDER BY ROUND(t.Tumor_Shrinkage_Pct,2) DESC;
+
+-- 510:Order by rounded CA15_3
+SELECT p.Patient_ID, ROUND(t.CA15_3_Level,2)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+ORDER BY ROUND(t.CA15_3_Level,2) DESC;
+
+-- 511:Order by rounded tumor size
+SELECT p.Patient_ID, ROUND(p.Initial_Tumor_Size_mm,2)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+ORDER BY ROUND(p.Initial_Tumor_Size_mm,2) DESC;
+
+-- 512:Order by rounded side effects
+SELECT p.Patient_ID, ROUND(t.Side_Effect_Severity,2)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+ORDER BY ROUND(t.Side_Effect_Severity,2) DESC;
+
+-- 513:Order by rounded age
+SELECT p.Patient_ID, ROUND(p.Age_at_Diagnosis,2)
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+ORDER BY ROUND(p.Age_at_Diagnosis,2) DESC;
+
+-- 514:Average CA15_3 level by Regimen
+SELECT t.Regimen, ROUND(AVG(t.CA15_3_Level),1) AS Avg_CA15_3
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY t.Regimen;
+
+-- 515:Average Tumor Shrinkage by Molecular Subtype
+SELECT p.Molecular_Subtype, ROUND(AVG(t.Tumor_Shrinkage_Pct),1) AS Avg_Shrinkage
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY p.Molecular_Subtype;
+
+-- 516:Average Side Effect Severity by Tumor Grade
+SELECT p.Tumor_Grade, ROUND(AVG(t.Side_Effect_Severity),1) AS Avg_Severity
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY p.Tumor_Grade;
+
+-- 517:Average Tumor Shrinkage by Treatment Round
+SELECT t.Treatment_Round, ROUND(AVG(t.Tumor_Shrinkage_Pct),1) AS Avg_Shrinkage
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY t.Treatment_Round;
+
+-- 518:Average CA15_3 by Response Status
+SELECT t.Response_Status, ROUND(AVG(t.CA15_3_Level),1) AS Avg_CA15_3
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY t.Response_Status;
+
+-- 519:Patients with tumor shrinkage greater than overall average
+SELECT p.Patient_ID, t.Tumor_Shrinkage_Pct
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE t.Tumor_Shrinkage_Pct >
+(SELECT AVG(Tumor_Shrinkage_Pct) FROM `treatment - sheet1`);
+
+-- 520:Patients with CA15_3 above regimen average
+SELECT p.Patient_ID, t.Regimen, t.CA15_3_Level
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE t.CA15_3_Level >
+(
+SELECT AVG(CA15_3_Level)
+FROM `treatment - sheet1`
+WHERE Regimen = t.Regimen
+);
+
+-- 521:Patients with tumor size above subtype average
+SELECT p.Patient_ID, p.Molecular_Subtype, p.Initial_Tumor_Size_mm
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE p.Initial_Tumor_Size_mm >
+(
+SELECT AVG(Initial_Tumor_Size_mm)
+FROM `patient - sheet1`
+WHERE Molecular_Subtype = p.Molecular_Subtype
+);
+
+-- 522:Rank patients by tumor shrinkage
+SELECT p.Patient_ID,
+t.Tumor_Shrinkage_Pct,
+RANK() OVER(ORDER BY t.Tumor_Shrinkage_Pct DESC) AS Rank_No
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 523:Rank tumor shrinkage per regimen
+SELECT p.Patient_ID,
+t.Regimen,
+t.Tumor_Shrinkage_Pct,
+RANK() OVER(PARTITION BY t.Regimen ORDER BY t.Tumor_Shrinkage_Pct DESC) AS Rank_Regimen
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 524:Row number by treatment round
+SELECT p.Patient_ID,
+t.Treatment_Round,
+ROW_NUMBER() OVER(PARTITION BY t.Treatment_Round ORDER BY t.CA15_3_Level DESC) AS Row_No
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 525:Average shrinkage per regimen using CTE
+WITH AvgShrinkage AS
+(
+SELECT Regimen, AVG(Tumor_Shrinkage_Pct) AS Avg_Shrink
+FROM `treatment - sheet1`
+GROUP BY Regimen
+)
+
+SELECT p.Patient_ID, t.Regimen, t.Tumor_Shrinkage_Pct
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+JOIN AvgShrinkage a
+ON t.Regimen = a.Regimen
+WHERE t.Tumor_Shrinkage_Pct > a.Avg_Shrink;
+
+-- 526:Patients above overall CA15_3 average
+WITH avg_marker AS
+(
+SELECT AVG(CA15_3_Level) AS avg_value
+FROM `treatment - sheet1`
+)
+
+SELECT p.Patient_ID, t.CA15_3_Level
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+JOIN avg_marker a
+WHERE t.CA15_3_Level > a.avg_value;
+
+-- 527:Percentage shrinkage relative to tumor size
+SELECT p.Patient_ID,
+ROUND((t.Tumor_Shrinkage_Pct / p.Initial_Tumor_Size_mm)*100,2) AS Shrinkage_Ratio
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 528:Find top 5 patients with highest CA15_3
+SELECT p.Patient_ID, t.CA15_3_Level
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+ORDER BY t.CA15_3_Level DESC
+LIMIT 5;
+
+-- 529:Find regimens with highest average shrinkage
+SELECT t.Regimen, AVG(t.Tumor_Shrinkage_Pct) AS AvgShrink
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+GROUP BY t.Regimen
+ORDER BY AvgShrink DESC
+LIMIT 3;
+
+-- 530:Patients whose shrinkage is the maximum in their regimen
+SELECT p.Patient_ID, t.Regimen, t.Tumor_Shrinkage_Pct
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE t.Tumor_Shrinkage_Pct =
+(
+SELECT MAX(Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1`
+WHERE Regimen = t.Regimen
+);
+
+-- 531:Patients with minimum CA15_3 per subtype
+SELECT p.Patient_ID, p.Molecular_Subtype, t.CA15_3_Level
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE t.CA15_3_Level =
+(
+SELECT MIN(t2.CA15_3_Level)
+FROM `treatment - sheet1` t2
+JOIN `patient - sheet1` p2
+ON p2.Patient_ID = t2.Patient_ID
+WHERE p2.Molecular_Subtype = p.Molecular_Subtype
+);
+-- 532:Patients with above average side effect severity
+SELECT p.Patient_ID, t.Side_Effect_Severity
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE t.Side_Effect_Severity >
+(SELECT AVG(Side_Effect_Severity) FROM `treatment - sheet1`);
+
+-- 533:Patients with highest tumor size per grade
+SELECT p.Patient_ID, p.Tumor_Grade, p.Initial_Tumor_Size_mm
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE p.Initial_Tumor_Size_mm =
+(
+SELECT MAX(Initial_Tumor_Size_mm)
+FROM `patient - sheet1`
+WHERE Tumor_Grade = p.Tumor_Grade
+);
+
+-- 534:Patients with CA15_3 greater than regimen average
+SELECT p.Patient_ID, t.Regimen, t.CA15_3_Level
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID
+WHERE t.CA15_3_Level >
+(
+SELECT AVG(CA15_3_Level)
+FROM `treatment - sheet1`
+WHERE Regimen = t.Regimen
+);
+
+-- 535:Find row number of patients by tumor shrinkage.
+SELECT p.Patient_ID,
+t.Tumor_Shrinkage_Pct,
+ROW_NUMBER() OVER (ORDER BY t.Tumor_Shrinkage_Pct DESC) AS RowNum
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 536:Row number of patients within each regimen.
+SELECT p.Patient_ID,
+t.Regimen,
+ROW_NUMBER() OVER (PARTITION BY t.Regimen ORDER BY t.Tumor_Shrinkage_Pct DESC) AS RowNum
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 537:Row number of CA15_3 level by subtype.
+SELECT p.Patient_ID,
+p.Molecular_Subtype,
+t.CA15_3_Level,
+ROW_NUMBER() OVER (PARTITION BY p.Molecular_Subtype ORDER BY t.CA15_3_Level DESC) AS RowNum
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 538:Row number by treatment round.
+SELECT p.Patient_ID,
+t.Treatment_Round,
+ROW_NUMBER() OVER (PARTITION BY t.Treatment_Round ORDER BY t.CA15_3_Level DESC) AS RowNum
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 539:Row number for tumor size per tumor grade.
+SELECT p.Patient_ID,
+p.Tumor_Grade,
+ROW_NUMBER() OVER (PARTITION BY p.Tumor_Grade ORDER BY p.Initial_Tumor_Size_mm DESC) AS RowNum
+FROM `patient - sheet1` p;
+
+-- 540:Rank tumor shrinkage.
+SELECT p.Patient_ID,
+t.Tumor_Shrinkage_Pct,
+RANK() OVER (ORDER BY t.Tumor_Shrinkage_Pct DESC) AS RankValue
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 541:Rank CA15_3 by regimen.
+SELECT p.Patient_ID,
+t.Regimen,
+t.CA15_3_Level,
+RANK() OVER (PARTITION BY t.Regimen ORDER BY t.CA15_3_Level DESC) AS RankValue
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 542:Rank tumor size by subtype.
+SELECT p.Patient_ID,
+p.Molecular_Subtype,
+p.Initial_Tumor_Size_mm,
+RANK() OVER (PARTITION BY p.Molecular_Subtype ORDER BY p.Initial_Tumor_Size_mm DESC) AS RankValue
+FROM `patient - sheet1` p;
+
+-- 543:Rank side effect severity per regimen.
+SELECT p.Patient_ID,
+t.Regimen,
+t.Side_Effect_Severity,
+RANK() OVER (PARTITION BY t.Regimen ORDER BY t.Side_Effect_Severity DESC) AS RankValue
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 544:Rank patients by age.
+SELECT Patient_ID,
+Age_at_Diagnosis,
+RANK() OVER (ORDER BY Age_at_Diagnosis DESC) AS RankValue
+FROM `patient - sheet1`;
+
+-- 545:Dense rank tumor shrinkage.
+SELECT p.Patient_ID,
+t.Tumor_Shrinkage_Pct,
+DENSE_RANK() OVER (ORDER BY t.Tumor_Shrinkage_Pct DESC) AS DenseRank
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 546:Dense rank CA15_3 per subtype.
+SELECT p.Patient_ID,
+p.Molecular_Subtype,
+t.CA15_3_Level,
+DENSE_RANK() OVER (PARTITION BY p.Molecular_Subtype ORDER BY t.CA15_3_Level DESC) AS DenseRank
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 547:Dense rank tumor size per grade.
+SELECT Patient_ID,
+Tumor_Grade,
+Initial_Tumor_Size_mm,
+DENSE_RANK() OVER (PARTITION BY Tumor_Grade ORDER BY Initial_Tumor_Size_mm DESC) AS DenseRank
+FROM `patient - sheet1`;
+
+-- 548:Running total of CA15_3.
+SELECT p.Patient_ID,
+t.Treatment_Round,
+t.CA15_3_Level,
+SUM(t.CA15_3_Level) OVER (ORDER BY t.Treatment_Round) AS RunningTotal
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 549:Running total shrinkage per regimen.
+SELECT p.Patient_ID,
+t.Regimen,
+t.Tumor_Shrinkage_Pct,
+SUM(t.Tumor_Shrinkage_Pct) OVER (PARTITION BY t.Regimen ORDER BY t.Treatment_Round) AS RunningTotal
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 550:Moving average CA15_3.
+SELECT p.Patient_ID,
+t.Treatment_Round,
+t.CA15_3_Level,
+AVG(t.CA15_3_Level) OVER (ORDER BY t.Treatment_Round ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS MovingAvg
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 551:Moving average tumor shrinkage.
+SELECT p.Patient_ID,
+t.Treatment_Round,
+t.Tumor_Shrinkage_Pct,
+AVG(t.Tumor_Shrinkage_Pct) OVER (ORDER BY t.Treatment_Round ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS MovingAvg
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 552:Previous CA15_3 level.
+SELECT p.Patient_ID,
+t.Treatment_Round,
+t.CA15_3_Level,
+LAG(t.CA15_3_Level) OVER (ORDER BY t.Treatment_Round) AS PreviousValue
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 553:Previous tumor shrinkage.
+SELECT p.Patient_ID,
+t.Treatment_Round,
+t.Tumor_Shrinkage_Pct,
+LAG(t.Tumor_Shrinkage_Pct) OVER (ORDER BY t.Treatment_Round) AS PreviousShrinkage
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 554:Next CA15_3 level.
+SELECT p.Patient_ID,
+t.Treatment_Round,
+t.CA15_3_Level,
+LEAD(t.CA15_3_Level) OVER (ORDER BY t.Treatment_Round) AS NextValue
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 555:Next tumor shrinkage.
+SELECT p.Patient_ID,
+t.Treatment_Round,
+t.Tumor_Shrinkage_Pct,
+LEAD(t.Tumor_Shrinkage_Pct) OVER (ORDER BY t.Treatment_Round) AS NextShrinkage
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 556:Divide CA15_3 into quartiles.
+SELECT p.Patient_ID,
+t.CA15_3_Level,
+NTILE(4) OVER (ORDER BY t.CA15_3_Level) AS Quartile
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 557:Divide tumor shrinkage into 5 groups.
+SELECT p.Patient_ID,
+t.Tumor_Shrinkage_Pct,
+NTILE(5) OVER (ORDER BY t.Tumor_Shrinkage_Pct) AS GroupValue
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 558:First tumor shrinkage value.
+SELECT p.Patient_ID,
+t.Treatment_Round,
+FIRST_VALUE(t.Tumor_Shrinkage_Pct) OVER (ORDER BY t.Treatment_Round) AS FirstValue
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 559:Last tumor shrinkage value.
+SELECT p.Patient_ID,
+t.Treatment_Round,
+LAST_VALUE(t.Tumor_Shrinkage_Pct) OVER (
+ORDER BY t.Treatment_Round
+ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
+) AS LastValue
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 560:Classify tumor size.
+SELECT Patient_ID,
+Initial_Tumor_Size_mm,
+CASE
+WHEN Initial_Tumor_Size_mm < 20 THEN 'Small'
+WHEN Initial_Tumor_Size_mm BETWEEN 20 AND 50 THEN 'Medium'
+ELSE 'Large'
+END AS Tumor_Category
+FROM `patient - sheet1`;
+
+-- 561:Count high-risk patients.
+SELECT
+SUM(CASE WHEN CA15_3_Level > 50 THEN 1 ELSE 0 END) AS High_Risk_Count
+FROM `treatment - sheet1`;
+
+-- 562:Count severe side effects.
+SELECT
+SUM(CASE WHEN Side_Effect_Severity > 6 THEN 1 ELSE 0 END) AS Severe_Cases
+FROM `treatment - sheet1`;
+
+-- 563:Count large tumors.
+SELECT
+SUM(CASE WHEN Initial_Tumor_Size_mm > 50 THEN 1 ELSE 0 END) AS Large_Tumors
+FROM `patient - sheet1`;
+
+-- 564:Average shrinkage for high CA15_3.
+SELECT
+AVG(CASE WHEN CA15_3_Level > 40 THEN Tumor_Shrinkage_Pct END) AS Avg_High_CA
+FROM `treatment - sheet1`;
+
+-- 565:Flag successful treatment.
+SELECT Patient_ID,
+CASE
+WHEN Tumor_Shrinkage_Pct > 60 THEN 'Success'
+ELSE 'Failure'
+END AS Treatment_Status
+FROM `treatment - sheet1`;
+
+-- 566:Classify patients based on tumor size severity.
+SELECT Patient_ID,
+Initial_Tumor_Size_mm,
+CASE
+WHEN Initial_Tumor_Size_mm < 20 THEN 'Small Tumor'
+WHEN Initial_Tumor_Size_mm BETWEEN 20 AND 50 THEN 'Medium Tumor'
+ELSE 'Large Tumor'
+END AS Tumor_Size_Category
+FROM `patient - sheet1`;
+
+-- 567:Identify high-grade cancer patients.
+SELECT Patient_ID,
+Tumor_Grade,
+CASE
+WHEN Tumor_Grade = 3 THEN 'High Grade'
+WHEN Tumor_Grade = 2 THEN 'Moderate Grade'
+ELSE 'Low Grade'
+END AS Grade_Level
+FROM `patient - sheet1`;
+
+-- 568:Categorize CA15_3 levels into risk groups.
+SELECT Patient_ID,
+CA15_3_Level,
+CASE
+WHEN CA15_3_Level < 20 THEN 'Low Risk'
+WHEN CA15_3_Level BETWEEN 20 AND 50 THEN 'Moderate Risk'
+ELSE 'High Risk'
+END AS Risk_Group
+FROM `treatment - sheet1`;
+
+-- 569:Classify treatment effectiveness based on shrinkage.
+SELECT Patient_ID,
+Tumor_Shrinkage_Pct,
+CASE
+WHEN Tumor_Shrinkage_Pct >= 70 THEN 'Highly Effective'
+WHEN Tumor_Shrinkage_Pct BETWEEN 40 AND 69 THEN 'Moderately Effective'
+ELSE 'Low Effectiveness'
+END AS Treatment_Effectiveness
+FROM `treatment - sheet1`;
+
+-- 570:Label treatment tolerance level using side effect severity.
+SELECT Patient_ID,
+Side_Effect_Severity,
+CASE
+WHEN Side_Effect_Severity <= 2 THEN 'Excellent Tolerance'
+WHEN Side_Effect_Severity BETWEEN 3 AND 5 THEN 'Moderate Tolerance'
+ELSE 'Poor Tolerance'
+END AS Tolerance_Level
+FROM `treatment - sheet1`;
+
+-- 571:Identify patients with dangerous marker levels.
+SELECT Patient_ID,
+CA15_3_Level,
+CASE
+WHEN CA15_3_Level > 60 THEN 'Critical Level'
+ELSE 'Safe Level'
+END AS Marker_Status
+FROM `treatment - sheet1`;
+
+-- 572:Categorize treatment round stages.
+SELECT Patient_ID,
+Treatment_Round,
+CASE
+WHEN Treatment_Round = 1 THEN 'Initial Stage'
+WHEN Treatment_Round = 2 THEN 'Mid Treatment'
+ELSE 'Final Stage'
+END AS Treatment_Stage
+FROM `treatment - sheet1`;
+
+-- 573:Identify elderly high-risk patients.
+SELECT Patient_ID,
+Age_at_Diagnosis,
+CASE
+WHEN Age_at_Diagnosis >= 70 THEN 'Very High Risk'
+WHEN Age_at_Diagnosis BETWEEN 60 AND 69 THEN 'High Risk'
+ELSE 'Standard Risk'
+END AS Age_Risk_Category
+FROM `patient - sheet1`;
+
+-- 574:Categorize tumor shrinkage performance.
+SELECT Patient_ID,
+Tumor_Shrinkage_Pct,
+CASE
+WHEN Tumor_Shrinkage_Pct > 80 THEN 'Excellent Response'
+WHEN Tumor_Shrinkage_Pct BETWEEN 50 AND 80 THEN 'Good Response'
+ELSE 'Weak Response'
+END AS Response_Level
+FROM `treatment - sheet1`;
+
+-- 575:Classify treatment safety based on side effects.
+SELECT Patient_ID,
+Side_Effect_Severity,
+CASE
+WHEN Side_Effect_Severity >= 8 THEN 'Unsafe Treatment'
+ELSE 'Safe Treatment'
+END AS Safety_Status
+FROM `treatment - sheet1`;
+
+-- 576:Identify patients with large tumors and high grade.
+SELECT Patient_ID,
+CASE
+WHEN Initial_Tumor_Size_mm > 50 AND Tumor_Grade = 3 THEN 'Critical Case'
+ELSE 'Normal Case'
+END AS Case_Severity
+FROM `patient - sheet1`;
+
+-- 577:Classify tumor size risk level.
+SELECT Patient_ID,
+Initial_Tumor_Size_mm,
+CASE
+WHEN Initial_Tumor_Size_mm > 60 THEN 'Extreme Risk'
+WHEN Initial_Tumor_Size_mm > 40 THEN 'High Risk'
+ELSE 'Normal Risk'
+END AS Tumor_Risk_Level
+FROM `patient - sheet1`;
+
+-- 578:Categorize CA15_3 response improvement.
+SELECT Patient_ID,
+CA15_3_Level,
+CASE
+WHEN CA15_3_Level < 15 THEN 'Recovered'
+WHEN CA15_3_Level BETWEEN 15 AND 35 THEN 'Stable'
+ELSE 'Unstable'
+END AS Health_Status
+FROM `treatment - sheet1`;
+
+-- 579:Label aggressive cancer cases.
+SELECT Patient_ID,
+Tumor_Grade,
+CASE
+WHEN Tumor_Grade = 3 THEN 'Aggressive Cancer'
+ELSE 'Non Aggressive Cancer'
+END AS Cancer_Type
+FROM `patient - sheet1`;
+
+-- 580:Detect severe treatment reactions.
+SELECT Patient_ID,
+Side_Effect_Severity,
+CASE
+WHEN Side_Effect_Severity >= 7 THEN 'Severe Reaction'
+ELSE 'Mild Reaction'
+END AS Reaction_Type
+FROM `treatment - sheet1`;
+
+-- 581:Identify highly successful treatments.
+SELECT Patient_ID,
+Tumor_Shrinkage_Pct,
+CASE
+WHEN Tumor_Shrinkage_Pct > 90 THEN 'Exceptional Success'
+ELSE 'Standard Success'
+END AS Treatment_Success
+FROM `treatment - sheet1`;
+
+-- 582:Mark extremely large tumors.
+SELECT Patient_ID,
+Initial_Tumor_Size_mm,
+CASE
+WHEN Initial_Tumor_Size_mm > 70 THEN 'Extremely Large Tumor'
+ELSE 'Normal Tumor'
+END AS Tumor_Status
+FROM `patient - sheet1`;
+
+-- 583:Categorize treatment intensity.
+SELECT Patient_ID,
+Treatment_Round,
+CASE
+WHEN Treatment_Round >= 4 THEN 'High Intensity Treatment'
+ELSE 'Regular Treatment'
+END AS Treatment_Intensity
+FROM `treatment - sheet1`;
+
+-- 584:Identify patients with high shrinkage and low side effects.
+SELECT Patient_ID,
+CASE
+WHEN Tumor_Shrinkage_Pct > 60 AND Side_Effect_Severity <= 3
+THEN 'Ideal Treatment Outcome'
+ELSE 'Average Outcome'
+END AS Treatment_Result
+FROM `treatment - sheet1`;
+
+-- 585:Detect critical medical cases.
+SELECT Patient_ID,
+CASE
+WHEN CA15_3_Level > 70 OR Tumor_Grade = 3
+THEN 'Critical Case'
+ELSE 'Stable Case'
+END AS Medical_Status
+FROM `patient - sheet1`
+JOIN `treatment - sheet1`
+ON `patient - sheet1`.Patient_ID = `treatment - sheet1`.Patient_ID;
+
+-- 586:Create a view to show patient basic details.
+CREATE VIEW patient_basic_view AS
+SELECT Patient_ID, Age_at_Diagnosis, Tumor_Grade
+FROM `patient - sheet1`;
+
+-- 587:Create a view to show patient basic details.
+CREATE VIEW patient_basic_view AS
+SELECT Patient_ID, Age_at_Diagnosis, Tumor_Grade
+FROM `patient - sheet1`;
+
+-- 588:Create a view for tumor size information.
+CREATE VIEW tumor_size_view AS
+SELECT Patient_ID, Initial_Tumor_Size_mm
+FROM `patient - sheet1`;
+
+-- 589:Create a view for CA15_3 levels.
+CREATE VIEW marker_view AS
+SELECT Patient_ID, CA15_3_Level
+FROM `treatment - sheet1`;
+
+-- 590:Create a view for tumor shrinkage results.
+CREATE VIEW shrinkage_view AS
+SELECT Patient_ID, Tumor_Shrinkage_Pct
+FROM `treatment - sheet1`;
+
+-- 591:Create a view combining patient and treatment data.
+CREATE VIEW patient_treatment_view AS
+SELECT p.Patient_ID, p.Age_at_Diagnosis, t.Regimen
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 592:Create a view showing side effects.
+CREATE VIEW side_effect_view AS
+SELECT Patient_ID, Side_Effect_Severity
+FROM `treatment - sheet1`;
+
+-- 593:Create a view for molecular subtype information.
+CREATE VIEW subtype_view AS
+SELECT Patient_ID, Molecular_Subtype
+FROM `patient - sheet1`;
+
+-- 594:Create a view for tumor grade distribution.
+CREATE VIEW tumor_grade_view AS
+SELECT Patient_ID, Tumor_Grade
+FROM `patient - sheet1`;
+
+-- 595:Create a view for treatment outcomes.
+CREATE VIEW response_view AS
+SELECT Patient_ID, Response_Status
+FROM `treatment - sheet1`;
+
+-- 596:Retrieve data from patient_basic_view.
+SELECT * FROM patient_basic_view;
+
+-- 597:Retrieve tumor size data.
+SELECT * FROM tumor_size_view;
+
+-- 598:Create an index on Patient_ID.
+CREATE INDEX idx_patient_id
+ON `patient - sheet1` (Patient_ID);
+
+-- 599:Create index on Age_at_Diagnosis.
+CREATE INDEX idx_age
+ON `patient - sheet1` (Age_at_Diagnosis);
+
+-- 600:Create index on Tumor_Grade.
+CREATE INDEX idx_tumor_grade
+ON `patient - sheet1` (Tumor_Grade);
+
+-- 601:Create index on Molecular_Subtype.
+CREATE INDEX idx_subtype
+ON `patient - sheet1` (Molecular_Subtype);
+
+-- 602:Create index on tumor size.
+CREATE INDEX idx_tumor_size
+ON `patient - sheet1` (Initial_Tumor_Size_mm);
+
+-- 603:Create index on treatment round.
+CREATE INDEX idx_round
+ON `treatment - sheet1` (Treatment_Round);
+
+-- 604:Create index on tumor shrinkage.
+CREATE INDEX idx_shrinkage
+ON `treatment - sheet1` (Tumor_Shrinkage_Pct);
+
+-- 605:Create index on side effect severity.
+CREATE INDEX idx_side_effect
+ON `treatment - sheet1` (Side_Effect_Severity);
+
+-- 606:Create index on regimen.
+CREATE INDEX idx_regimen
+ON `treatment - sheet1` (Regimen);
+
+-- 607:Create composite index on Patient_ID and Tumor_Grade.
+CREATE INDEX idx_patient_grade
+ON `patient - sheet1` (Patient_ID, Tumor_Grade);
+
+-- 608:Composite index on Regimen and Treatment_Round.
+CREATE INDEX idx_regimen_round
+ON `treatment - sheet1` (Regimen, Treatment_Round);
+
+-- 609:Composite index on CA15_3 and shrinkage.
+CREATE INDEX idx_marker_shrinkage
+ON `treatment - sheet1` (CA15_3_Level, Tumor_Shrinkage_Pct);
+
+-- 610:Show indexes of patient table.
+SHOW INDEX FROM `patient - sheet1`;
+
+-- 611:Show indexes of treatment table.
+SHOW INDEX FROM `treatment - sheet1`;
+
+-- 612:Drop index on age.
+DROP INDEX idx_age ON `patient - sheet1`;
+
+-- 613:Create unique index on Patient_ID.
+CREATE UNIQUE INDEX idx_unique_patient
+ON `patient - sheet1` (Patient_ID);
+
+-- 614:Create index for faster join.
+CREATE INDEX idx_join_patient
+ON `treatment - sheet1` (Patient_ID);
+
+-- 615:Create index for response status.
+CREATE INDEX idx_response
+ON `treatment - sheet1` (Response_Status);
+
+-- 616:Create index for subtype and grade.
+CREATE INDEX idx_subtype_grade
+ON `patient - sheet1` (Molecular_Subtype, Tumor_Grade);
+
+-- 617:Create index for shrinkage and severity.
+CREATE INDEX idx_shrinkage_severity
+ON `treatment - sheet1` (Tumor_Shrinkage_Pct, Side_Effect_Severity);
+
+-- 618:Find patients with above-average shrinkage.
+SELECT *
+FROM `treatment - sheet1`
+WHERE Tumor_Shrinkage_Pct >
+(
+SELECT AVG(Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1`
+);
+
+-- 619:Find treatment rounds above average.
+SELECT *
+FROM `treatment - sheet1`
+WHERE Treatment_Round >
+(
+SELECT AVG(Treatment_Round)
+FROM `treatment - sheet1`
+);
+
+-- 620:Find grade with highest patient count.
+SELECT Tumor_Grade, COUNT(*)
+FROM `patient - sheet1`
+GROUP BY Tumor_Grade
+ORDER BY COUNT(*) DESC
+LIMIT 1;
+
+-- 621:Find regimen used most frequently.
+SELECT Regimen, COUNT(*)
+FROM `treatment - sheet1`
+GROUP BY Regimen
+ORDER BY COUNT(*) DESC
+LIMIT 1;
+
+-- 622:Rank patients by tumor shrinkage.
+SELECT Patient_ID,
+RANK() OVER (ORDER BY Tumor_Shrinkage_Pct DESC) AS Rank_Value
+FROM `treatment - sheet1`;
+
+-- 623:Running average of CA15_3.
+SELECT Patient_ID,
+AVG(CA15_3_Level) OVER (ORDER BY Patient_ID) AS Running_Avg
+FROM `treatment - sheet1`;
+
+-- 624:	Dense rank by tumor size.
+SELECT Patient_ID,
+DENSE_RANK() OVER (ORDER BY Initial_Tumor_Size_mm DESC) AS Size_Rank
+FROM `patient - sheet1`;
+
+-- 625:Row number by treatment round.
+SELECT Patient_ID,
+ROW_NUMBER() OVER (ORDER BY Treatment_Round DESC) AS Row_Num
+FROM `treatment - sheet1`;
+
+-- 626:Partition shrinkage by regimen.
+SELECT Patient_ID,
+Regimen,
+AVG(Tumor_Shrinkage_Pct) OVER (PARTITION BY Regimen) AS Avg_Regimen
+FROM `treatment - sheet1`;
+
+-- 627:Rank tumor grade by patient count.
+SELECT Tumor_Grade,
+COUNT(*) AS Total,
+RANK() OVER (ORDER BY COUNT(*) DESC) AS Grade_Rank
+FROM `patient - sheet1`
+GROUP BY Tumor_Grade;
+
+-- 628:Highest shrinkage patient per regimen.
+SELECT *
+FROM
+(
+SELECT Patient_ID, Regimen, Tumor_Shrinkage_Pct,
+RANK() OVER (PARTITION BY Regimen ORDER BY Tumor_Shrinkage_Pct DESC) r
+FROM `treatment - sheet1`
+) t
+WHERE r = 1;
+
+-- 629:Average shrinkage per treatment round.
+SELECT Treatment_Round,
+AVG(Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1`
+GROUP BY Treatment_Round
+
+-- 630:Count patients per subtype using window.
+ SELECT Molecular_Subtype,
+COUNT(*) OVER (PARTITION BY Molecular_Subtype)
+FROM `patient - sheet1`;
+
+-- 631:Cumulative tumor shrinkage.
+SELECT Patient_ID,
+SUM(Tumor_Shrinkage_Pct) OVER (ORDER BY Patient_ID)
+FROM `treatment - sheet1`;
+
+-- 632:Find patients whose tumor shrinkage is above the overall average.
+SELECT p.Patient_ID, t.Tumor_Shrinkage_Pct
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t ON p.Patient_ID = t.Patient_ID
+WHERE t.Tumor_Shrinkage_Pct >
+      (SELECT AVG(Tumor_Shrinkage_Pct) FROM Treatment);
+      
+-- 633:Show patients who had more than one treatment round.
+SELECT Patient_ID, COUNT(*) AS Rounds
+FROM `treatment - sheet1`
+GROUP BY Patient_ID
+HAVING COUNT(*) > 1;
+
+-- 634:Find patients with BRCA mutation who achieved Complete response.
+SELECT p.Patient_ID, t.Response_Status
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t ON p.Patient_ID = t.Patient_ID
+WHERE p.BRCA_Mutation = 'Yes'
+AND t.Response_Status = 'Complete';
+
+-- 635:List patients whose tumor grade is above the average grade.
+SELECT *
+FROM `patient - sheet1`
+WHERE Tumor_Grade >
+(SELECT AVG(Tumor_Grade) FROM Patient);
+      
+-- 636:Find patients whose shrinkage is the highest within their regimen.
+SELECT *
+FROM `treatment - sheet1` t
+WHERE Tumor_Shrinkage_Pct =
+(SELECT MAX(Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1`
+WHERE Regimen = t.Regimen);
+
+-- 637:Find patients whose shrinkage improved between rounds.
+SELECT Patient_ID, Treatment_Round, Tumor_Shrinkage_Pct
+FROM
+(
+SELECT Patient_ID,
+Treatment_Round,
+Tumor_Shrinkage_Pct,
+LAG(Tumor_Shrinkage_Pct) OVER(PARTITION BY Patient_ID ORDER BY Treatment_Round) AS Prev
+FROM `treatment - sheet1`
+) x
+WHERE Tumor_Shrinkage_Pct > Prev;
+
+-- 638:Find top 5 patients with highest shrinkage.
+SELECT *
+FROM `treatment - sheet1`
+ORDER BY Tumor_Shrinkage_Pct DESC
+LIMIT 5;
+
+-- 639:Find patients whose tumor size is above subtype average.
+SELECT *
+FROM `patient - sheet1` p
+WHERE Initial_Tumor_Size_mm >
+(
+SELECT AVG(Initial_Tumor_Size_mm)
+FROM `patient - sheet1`
+WHERE Molecular_Subtype = p.Molecular_Subtype
+);
+
+-- 640:Find patients whose ID starts with 'P'
+SELECT *
+FROM `patient - sheet1`
+WHERE Patient_ID LIKE 'P%';
+
+-- 641:Find patients whose ID ends with '1'
+SELECT *
+FROM `patient - sheet1`
+WHERE Patient_ID LIKE '%1';
+
+-- 642:Find patients whose ID contains '5'
+SELECT *
+FROM `patient - sheet1`
+WHERE Patient_ID LIKE '%5%';
+
+-- 643:Find molecular subtype starting with 'H'
+SELECT *
+FROM `patient - sheet1`
+WHERE Molecular_Subtype LIKE 'H%';
+
+-- 644:Find molecular subtype ending with '2'
+SELECT *
+FROM `patient - sheet1`
+WHERE Molecular_Subtype LIKE '%2';
+       
+-- 645:Find patient IDs with exactly 4 characters
+SELECT *
+FROM `patient - sheet1`
+WHERE Patient_ID LIKE '____';
+
+-- 646:Find patient IDs where second character is 0
+SELECT *
+FROM `patient - sheet1`
+WHERE Patient_ID LIKE '_0%';
+
+-- 647:Find subtype with exactly 5 characters
+SELECT *
+FROM `patient - sheet1`
+WHERE Molecular_Subtype LIKE '_____';
+
+-- 648:Find subtype where third letter is 'R'
+SELECT *
+FROM `patient - sheet1`
+WHERE Molecular_Subtype LIKE '__R%';
+
+-- 649:Find patient IDs where last digit is 5
+SELECT *
+FROM `patient - sheet1`
+WHERE Patient_ID LIKE '%5';
+
+-- 650:Patients with ID starting with 'P' and tumor grade 3
+SELECT *
+FROM `patient - sheet1`
+WHERE Patient_ID LIKE 'P%'
+AND Tumor_Grade = 3;
+
+-- 651:Patients with subtype starting with 'L'
+SELECT *
+FROM `patient - sheet1`
+WHERE Molecular_Subtype LIKE 'L%';
+
+-- 652:Patients with BRCA mutation 'Yes'
+SELECT *
+FROM `patient - sheet1`
+WHERE BRCA_Mutation LIKE 'Y%';
+
+-- 653:Patients with mutation starting with 'N'
+SELECT *
+FROM `patient - sheet1`
+WHERE BRCA_Mutation LIKE 'N%';
+
+-- 654:Patients with subtype containing 'ER'
+SELECT *
+FROM `patient - sheet1`
+WHERE Molecular_Subtype LIKE '%ER%';
+
+-- 655:Find treatment records where regimen starts with 'C'
+SELECT p.Patient_ID, t.Regimen
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1`t
+ON p.Patient_ID = t.Patient_ID
+WHERE t.Regimen LIKE 'C%';
+
+-- 656:Find patients treated with regimen containing 'Tax'
+SELECT *
+FROM `treatment - sheet1`
+WHERE Regimen LIKE '%Tax%';
+
+-- 657:Find patients with response starting with 'P'
+SELECT *
+FROM `treatment - sheet1`
+WHERE Response_Status LIKE 'P%';
+
+-- 658:Find responses ending with 'e'
+SELECT *
+FROM `treatment - sheet1`
+WHERE Response_Status LIKE '%e';
+
+-- 659:Find regimen containing 'therapy'
+SELECT *
+FROM `treatment - sheet1`
+WHERE Regimen LIKE '%therapy%';
+
+-- 660:Count patients whose ID starts with 'P'
+SELECT COUNT(*)
+FROM `patient - sheet1`
+WHERE Patient_ID LIKE 'P%';
+
+-- 661:Count treatments where regimen starts with 'A'
+SELECT COUNT(*)
+FROM `treatment - sheet1`
+WHERE Regimen LIKE 'A%';
+
+-- 662:Count responses starting with 'C'
+SELECT COUNT(*)
+FROM `treatment - sheet1`
+WHERE Response_Status LIKE 'C%';
+
+-- 663:Count regimens containing 'Chemo'
+SELECT COUNT(*)
+FROM `treatment - sheet1`
+WHERE Regimen LIKE '%Chemo%';
+
+-- 664:Count subtype containing 'HER'
+SELECT COUNT(*)
+FROM `patient - sheet1`
+WHERE Molecular_Subtype LIKE '%HER%';
+
+-- 665:Sort patients whose ID starts with 'P'
+SELECT *
+FROM `patient - sheet1`
+WHERE Patient_ID LIKE 'P%'
+ORDER BY Age_at_Diagnosis;
+
+-- 666:Sort treatments where regimen starts with 'C'
+SELECT *
+FROM `treatment - sheet1`
+WHERE Regimen LIKE 'C%'
+ORDER BY Tumor_Shrinkage_Pct DESC;
+
+-- 667:Sort responses containing 'Partial'
+SELECT *
+FROM `treatment - sheet1`
+WHERE Response_Status LIKE '%Partial%'
+ORDER BY Side_Effect_Severity;
+
+-- 668:Sort subtype starting with 'L'
+SELECT *
+FROM `patient - sheet1`
+WHERE Molecular_Subtype LIKE 'L%'
+ORDER BY Tumor_Grade;
+
+-- 669:Sort patients with ID ending with 0
+SELECT *
+FROM `patient - sheet1`
+WHERE Patient_ID LIKE '%0'
+ORDER BY Age_at_Diagnosis DESC;
+
+-- 670:Find patients whose ID matches treatment patients starting with 'P'
+SELECT *
+FROM `patient - sheet1`
+WHERE Patient_ID IN
+(
+SELECT Patient_ID
+FROM `treatment - sheet1`
+WHERE Patient_ID LIKE 'P%'
+);
+
+-- 671:Find treatments where regimen starts with same letter as subtype
+SELECT *
+FROM `treatment - sheet1`
+WHERE Regimen LIKE 'H%';
+
+-- 672:Find patients whose subtype contains 'ER'
+SELECT *
+FROM `patient - sheet1`
+WHERE Molecular_Subtype LIKE '%ER%';
+
+-- 673:Find treatments where response contains 'Complete'
+SELECT *
+FROM `treatment - sheet1`
+WHERE Response_Status LIKE '%Complete%';
+
+-- 674:Find regimens ending with 'therapy'
+SELECT *
+FROM `treatment - sheet1`
+WHERE Regimen LIKE '%therapy';
+
+-- 675:Find patient IDs starting with 'P1'
+SELECT *
+FROM `patient - sheet1`
+WHERE Patient_ID LIKE 'P1%';
+
+-- 676:Find patient IDs starting with 'P2'
+SELECT *
+FROM `patient - sheet1`
+WHERE Patient_ID LIKE 'P2%';
+
+-- 677:Find subtype ending with 'A'
+SELECT *
+FROM `patient - sheet1`
+WHERE Molecular_Subtype LIKE '%A';
+
+-- 678:Find subtype containing 'Luminal'
+SELECT *
+FROM `patient - sheet1`
+WHERE Molecular_Subtype LIKE '%Luminal%';
+
+-- 679:Find regimen starting with 'Chemo'
+SELECT *
+FROM `treatment - sheet1`
+WHERE Regimen LIKE 'Chemo%';
+
+-- 680:Find patients whose regimen starts with 'C' and shrinkage above average.
+SELECT p.Patient_ID, t.Regimen, t.Tumor_Shrinkage_Pct
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t ON p.Patient_ID = t.Patient_ID
+WHERE t.Regimen LIKE 'C%'
+AND t.Tumor_Shrinkage_Pct >
+(
+SELECT AVG(Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1`
+);
+
+-- 681:Find patients whose subtype starts with 'H' and received regimen containing 'tax'.
+SELECT p.Patient_ID, p.Molecular_Subtype, t.Regimen
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t ON p.Patient_ID = t.Patient_ID
+WHERE p.Molecular_Subtype LIKE 'H%'
+AND t.Regimen LIKE '%tax%';
+
+-- 682:Find patients whose response starts with 'C' and tumor grade above average.
+SELECT p.Patient_ID, t.Response_Status
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t ON p.Patient_ID = t.Patient_ID
+WHERE t.Response_Status LIKE 'C%'
+AND p.Tumor_Grade >
+(
+SELECT AVG(Tumor_Grade)
+FROM `patient - sheet1`
+);
+
+-- 683:Find patients with ID starting with 'P1' who received regimen ending with 'therapy'.
+SELECT p.Patient_ID, t.Regimen
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t ON p.Patient_ID = t.Patient_ID
+WHERE p.Patient_ID LIKE 'P1%'
+AND t.Regimen LIKE '%therapy';
+
+-- 684:Find patients whose subtype contains 'ER' and shrinkage above subtype average.
+SELECT p.Patient_ID, t.Tumor_Shrinkage_Pct
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t ON p.Patient_ID = t.Patient_ID
+WHERE p.Molecular_Subtype LIKE '%ER%'
+AND t.Tumor_Shrinkage_Pct >
+(
+SELECT AVG(t2.Tumor_Shrinkage_Pct)
+FROM `treatment - sheet1` t2
+JOIN `patient - sheet1`p2 ON p2.Patient_ID = t2.Patient_ID
+WHERE p2.Molecular_Subtype = p.Molecular_Subtype
+);
+
+-- 685:Patients whose regimen contains 'chemo' and side effects above average.
+SELECT p.Patient_ID, t.Regimen, t.Side_Effect_Severity
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t ON p.Patient_ID = t.Patient_ID
+WHERE t.Regimen LIKE '%chemo%'
+AND t.Side_Effect_Severity >
+(
+SELECT AVG(Side_Effect_Severity)
+FROM `treatment - sheet1`
+);
+
+-- 686:Patients with subtype ending 'A' and tumor size above average.
+SELECT p.Patient_ID, p.Initial_Tumor_Size_mm
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t ON p.Patient_ID = t.Patient_ID
+WHERE p.Molecular_Subtype LIKE '%A'
+AND p.Initial_Tumor_Size_mm >
+(
+SELECT AVG(Initial_Tumor_Size_mm)
+FROM `patient - sheet1`
+);
+
+-- 687:Patients whose response contains 'Partial' and shrinkage above 50.
+SELECT p.Patient_ID, t.Response_Status
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1` t ON p.Patient_ID = t.Patient_ID
+WHERE t.Response_Status LIKE '%Partial%'
+AND t.Tumor_Shrinkage_Pct > 50;
+
+-- 688:Patients with regimen starting with 'A' and CA15_3 level above average.
+SELECT p.Patient_ID, t.CA15_3_Level
+FROM `patient - sheet1` p
+JOIN `treatment - sheet1`t ON p.Patient_ID = t.Patient_ID
+WHERE t.Regimen LIKE 'A%'
+AND t.CA15_3_Level >
+(
+SELECT AVG(CA15_3_Level)
+FROM `treatment - sheet1`
+);
+
+-- 689:Patients with ID ending '5' who received regimen containing 'drug'.
+SELECT p.Patient_ID, t.Regimen
+FROM `patient - sheet1`p
+JOIN  `treatment - sheet1`t ON p.Patient_ID = t.Patient_ID
+WHERE p.Patient_ID LIKE '%5'
+AND t.Regimen LIKE '%drug%';
+
+-- 690:Find patients whose regimen starts with 'C'.
+WITH Regimen_C AS (
+SELECT *
+FROM `treatment - sheet1`
+WHERE Regimen LIKE 'C%'
+)
+SELECT p.Patient_ID, r.Regimen
+FROM `patient - sheet1` p
+JOIN Regimen_C r
+ON p.Patient_ID = r.Patient_ID;
+
+-- 691:Find patients whose subtype starts with 'H' and received treatment.
+WITH HER_Subtype AS (
+SELECT *
+FROM `patient - sheet1`
+WHERE Molecular_Subtype LIKE 'H%'
+)
+SELECT h.Patient_ID, t.Regimen
+FROM HER_Subtype h
+JOIN `treatment - sheet1`t
+ON h.Patient_ID = t.Patient_ID;
+
+-- 692:Patients whose response starts with 'C'.
+WITH Complete_Response AS (
+SELECT *
+FROM `treatment - sheet1`
+WHERE Response_Status LIKE 'C%'
+)
+SELECT p.Patient_ID, c.Response_Status
+FROM `patient - sheet1` p
+JOIN Complete_Response c
+ON p.Patient_ID = c.Patient_ID;
+
+-- 693:Find patients with subtype containing 'ER'.
+WITH ER_Subtype AS (
+SELECT *
+FROM `patient - sheet1`
+WHERE Molecular_Subtype LIKE '%ER%'
+)
+SELECT e.Patient_ID, t.Regimen
+FROM `patient - sheet1` e
+JOIN `treatment - sheet1` t
+ON e.Patient_ID = t.Patient_ID;
+
+-- 694:Patients whose regimen contains 'tax'.
+WITH Tax_Regimen AS (
+SELECT *
+FROM `treatment - sheet1`
+WHERE Regimen LIKE '%tax%'
+)
+SELECT p.Patient_ID, t.Regimen
+FROM `patient - sheet1` p
+JOIN Tax_Regimen t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 695:Patients with regimen ending with 'therapy'.
+WITH Therapy AS (
+SELECT *
+FROM `treatment - sheet1`
+WHERE Regimen LIKE '%therapy'
+)
+SELECT p.Patient_ID, t.Regimen
+FROM `patient - sheet1` p
+JOIN Therapy t
+ON p.Patient_ID = t.Patient_ID;
+
+-- 696:Patients whose subtype ends with 'A'.
+WITH Subtype_A AS (
+SELECT *
+FROM `patient - sheet1`
+WHERE Molecular_Subtype LIKE '%A'
+)
+SELECT s.Patient_ID, t.Regimen
+FROM Subtype_A s
+JOIN `treatment - sheet1`t
+ON s.Patient_ID = t.Patient_ID;
+
+-- 697:Patients with response containing 'Partial'.
+WITH Partial_Response AS (
+    SELECT *
+FROM `treatment - sheet1`
+WHERE Response_Status LIKE '%Partial%'
+)
+SELECT p.Patient_ID, pr.Response_Status
+FROM `patient - sheet1` p
+JOIN Partial_Response pr
+ON p.Patient_ID = pr.Patient_ID;
+
+-- 698:Patients with regimen starting 'A'.
+WITH Regimen_A AS (
+SELECT *
+FROM `treatment - sheet1`
+WHERE Regimen LIKE 'A%'
+)
+SELECT p.Patient_ID, r.Regimen
+FROM `patient - sheet1` p
+JOIN Regimen_A r
+ON p.Patient_ID = r.Patient_ID;
+
+-- 699:Patients whose ID ends with '5'.
+WITH ID5 AS (
+SELECT *
+FROM `patient - sheet1`
+WHERE Patient_ID LIKE '%5'
+)
+SELECT i.Patient_ID, t.Regimen
+FROM ID5 i
+JOIN `treatment - sheet1` t
+ON i.Patient_ID = t.Patient_ID;
+
+-- 700:Patients whose regimen contains 'chemo'.
+WITH Chemo AS (
+SELECT *
+FROM `treatment - sheet1`
+WHERE Regimen LIKE '%chemo%'
+)
+SELECT p.Patient_ID, c.Regimen
+FROM `patient - sheet1` p
+JOIN Chemo c
+ON p.Patient_ID = c.Patient_ID;
